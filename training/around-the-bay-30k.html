@@ -1,0 +1,1703 @@
+<title>Around the Bay 30K</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a personal race plan to read, scan and share
+   IDEA a race-week bib and road-race signage: condensed lettering, lake-blue field, vermilion for race day
+   PICTURE the 18-week volume chart from Nov 30 to the finish, long runs inside each bar, race day in vermilion
+   COLOUR lake blue field, white ground, near-black ink, vermilion accent
+   TYPE Barlow Condensed 800 display + Barlow text
+   LAYOUT laptop: title and key figures over a full-width chart in the blue band, then a section bar and the document; phone: title, figures, chart, sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0f1c);--ink:light-dark(#10131a,#e8ecf6);--soft:light-dark(#4a5263,#a6afc4);--rule:light-dark(#dde2ec,#262d42);--lake:light-dark(#1238b8,#0d257a);--lake-ink:light-dark(#1238b8,#8fb0ff);--tint:light-dark(#eef3ff,#121a33);--red:#ff4a1c;--red-ink:light-dark(#c8320b,#ff7a55)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--lake);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.kicker{font-weight:600;opacity:.85;margin:0 0 6px}
+h1{font:800 clamp(38px,5.4vw,60px)/1.02 "Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;margin:0}
+.lede{margin:14px 0 0;max-width:58ch;opacity:.92}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin:0}
+.figs div{border-top:2px solid rgba(255,255,255,.35);padding-top:8px}
+.figs dt{font-size:14px;opacity:.85}
+.figs dd{margin:0;font:800 clamp(28px,3.4vw,40px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}
+.figs dd small{font:500 14px Barlow,sans-serif;opacity:.85;margin-left:4px}
+.figs .race dd{color:#ffb9a6}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:30px 0 8px;opacity:.95}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:2px}
+.fig{position:relative;height:clamp(260px,34vw,380px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-family:Barlow,sans-serif;font-size:13px;fill:#fff}
+.note{font-size:14px;opacity:.85;margin:10px 0 0}
+.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);padding-block:10px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.toc .wrap{display:flex;gap:6px 8px;flex-wrap:wrap}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border:1px solid var(--rule);border-radius:999px;white-space:nowrap}
+.toc a:hover,.toc a:focus-visible{border-color:var(--lake-ink);color:var(--lake-ink)}
+.doc{max-width:1000px;margin:0 auto}
+.doc h2{font:800 clamp(30px,3.6vw,42px)/1.05 "Barlow Condensed",sans-serif;margin:64px 0 14px;padding-top:18px;border-top:4px solid var(--lake-ink);scroll-margin-top:72px}
+.doc h2:first-child{margin-top:8px}
+.doc h3{font:700 21px/1.25 Barlow,sans-serif;margin:34px 0 8px;color:var(--lake-ink);scroll-margin-top:72px}
+.doc p,.doc li{max-width:72ch}
+.doc ul,.doc ol{padding-left:1.3em}
+.doc li{margin:4px 0}
+.doc hr{display:none}
+.doc a{color:var(--lake-ink)}
+.doc blockquote{margin:16px 0;padding:14px 18px;background:var(--tint);border-left:4px solid var(--red);border-radius:0 6px 6px 0}
+.doc blockquote p{margin:0}
+.scroll{overflow-x:auto;margin:14px 0 18px;border:1px solid var(--rule);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+th{background:var(--tint);text-align:left;font-weight:700;vertical-align:bottom}
+th,td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+.tag{display:inline-block;font:700 11.5px/1 Barlow,sans-serif;padding:3px 5px;border-radius:4px;vertical-align:2px;margin:0 1px}
+.tag.a{background:var(--tint);color:var(--lake-ink);border:1px solid color-mix(in srgb,var(--lake-ink) 40%,transparent)}
+.tag.c{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red-ink);border:1px solid color-mix(in srgb,var(--red) 45%,transparent)}
+.task-list,.doc ul:has(input){list-style:none;padding-left:0}
+.doc li:has(input) label{display:flex;gap:10px;align-items:flex-start}
+.doc input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--lake-ink);flex:none}
+.hero .tag.c{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.55)}
+.foot{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 8px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;gap:10px;border:0;padding:4px 10px;font-weight:400}.stack td::before{content:attr(data-l);flex:none;width:8em;font-weight:700;color:var(--soft);font-size:13px;line-height:1.35;padding-top:2px}.stack td:first-child{font-weight:700}.toc .wrap{flex-wrap:nowrap;overflow-x:auto}}
+</style>
+
+<header class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <p class="kicker">Hybrid training plan · 18 weeks</p>
+    <h1>Around the Bay 30K: peak for Sunday, April 4</h1>
+    <p class="lede">Running leads, strength supports. Base, build, race-specific and taper phases run from Monday, Nov 30, 2026 to race day in Hamilton, with hills rehearsed where the course puts them.</p>
+   </div>
+   <dl class="figs">
+    <div><dt>Weeks to race day</dt><dd>18</dd></div>
+    <div><dt>Peak week</dt><dd>54<small>km <span class="tag c" title="Confirm this number">C</span></small></dd></div>
+    <div><dt>Longest run, Sat Mar 13</dt><dd>29<small>km <span class="tag c" title="Confirm this number">C</span></small></dd></div>
+    <div class="race"><dt>Race, Sun Apr 4</dt><dd>30<small>km</small></dd></div>
+   </dl>
+  </div>
+  <div class="legend" aria-hidden="true">
+   <span><i style="background:rgba(255,255,255,.38)"></i>Weekly running</span>
+   <span><i style="background:#fff"></i>Saturday long run</span>
+   <span><i style="background:repeating-linear-gradient(45deg,rgba(255,255,255,.55) 0 2px,transparent 2px 5px);outline:1px solid rgba(255,255,255,.5)"></i>Recovery week</span>
+   <span><i style="background:var(--red)"></i>Race</span>
+  </div>
+  <div class="fig" id="chart" role="img" aria-label="Weekly running volume rises from 28 km in week 1 to a peak of 54 km in week 15, with recovery weeks 4, 8 and 12, then tapers to the 30 km race on April 4."></div>
+  <p class="note">Volumes assume a 25–30 km/week starting point. Week 18 shows the race itself; about 22 km of running comes before it.</p>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+ <div class="wrap">
+  <a href="#at-a-glance-assumptions-and-how-to-read-this-plan">Assumptions</a>
+  <a href="#1-crossfit-or-goodlife">1 · Gym choice</a>
+  <a href="#2-phase-overview">2 · Phases</a>
+  <a href="#3-typical-weekly-template-build--race-specific-week">3 · Weekly template</a>
+  <a href="#4-week-by-week-progression">4 · Week by week</a>
+  <a href="#5-daily-macros">5 · Macros</a>
+  <a href="#6-send-these-back-to-personalize-the-plan">6 · Checklist</a>
+ </div>
+</nav>
+
+<main class="band">
+ <article class="doc">
+<h2 id="at-a-glance-assumptions-and-how-to-read-this-plan">At a glance:
+assumptions and how to read this plan</h2>
+<h3 id="labels">Labels</h3>
+<ul>
+<li><strong><span class="tag a" title="Assumption">A</span></strong> marks an assumption. I don't know this about
+you.</li>
+<li><strong><span class="tag c" title="Confirm this number">C</span></strong> marks a number you need to confirm. It depends
+on an <span class="tag a" title="Assumption">A</span>, so it will change when your real numbers come in. A
+<strong><span class="tag c" title="Confirm this number">C</span></strong> in a table column header means every number in that
+column needs confirming.</li>
+</ul>
+<h3 id="assumed-starting-point">Assumed starting point</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Assumed value</th>
+<th>Label</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Current weekly running volume</td>
+<td><strong>25–30 km/week</strong> over 3–4 runs</td>
+<td><span class="tag a" title="Assumption">A</span> <span class="tag c" title="Confirm this number">C</span></td>
+</tr>
+<tr class="even">
+<td>Longest run in the last 4 weeks</td>
+<td><strong>12 km</strong></td>
+<td><span class="tag a" title="Assumption">A</span> <span class="tag c" title="Confirm this number">C</span></td>
+</tr>
+<tr class="odd">
+<td>Running history</td>
+<td>Has finished at least one 10K or half marathon. Not a complete
+beginner</td>
+<td><span class="tag a" title="Assumption">A</span></td>
+</tr>
+<tr class="even">
+<td>Injuries</td>
+<td>None current. No history of bone stress injury</td>
+<td><span class="tag a" title="Assumption">A</span></td>
+</tr>
+<tr class="odd">
+<td>Gym background</td>
+<td>Comfortable with squat, deadlift, lunge and pull patterns</td>
+<td><span class="tag a" title="Assumption">A</span></td>
+</tr>
+<tr class="even">
+<td>Body weight (macros only)</td>
+<td><strong>75 kg</strong></td>
+<td><span class="tag a" title="Assumption">A</span> <span class="tag c" title="Confirm this number">C</span></td>
+</tr>
+<tr class="odd">
+<td>Max HR / threshold HR / paces</td>
+<td>Unknown, so intensity is set by RPE and HR zone until you send a
+result</td>
+<td><span class="tag a" title="Assumption">A</span></td>
+</tr>
+<tr class="even">
+<td>Goal</td>
+<td>Race the 30K strongly and peak on April 4, rather than just
+finish</td>
+<td><span class="tag a" title="Assumption">A</span></td>
+</tr>
+<tr class="odd">
+<td>Basketball</td>
+<td>Recreational pickup or league, about 60–90 min, full-court, Mondays
+7 PM</td>
+<td><span class="tag a" title="Assumption">A</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="if-your-real-numbers-differ-from-these">If your real numbers
+differ from these</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Your actual situation</th>
+<th>What changes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Lower:</strong> under 20 km/week, or longest run under 10
+km</td>
+<td>Start week 1 at your current volume, not 28 km. Raise volume by no
+more than about 10% a week. Cap peak volume at about <strong>40–45
+km</strong> and the peak long run at about <strong>24–26 km</strong>.
+Walk breaks in long runs are fine. Swap the Wednesday threshold sessions
+for steady Z3 runs, and set the race goal conservatively.</td>
+</tr>
+<tr class="even">
+<td><strong>As assumed:</strong> 25–35 km/week, longest run 12–14
+km</td>
+<td>Use the plan as written.</td>
+</tr>
+<tr class="odd">
+<td><strong>Higher:</strong> 40+ km/week, longest run 18+ km</td>
+<td>Start week 1 at your current volume and never drop below it. Scale
+each week's volume by the same ratio (your current km ÷ 28), up to a
+peak of about <strong>65–75 km</strong>. Add the optional Monday-morning
+easy run from week 1. Peak long run <strong>30–32 km</strong>. Base can
+shrink to 3–4 weeks so the build starts earlier.</td>
+</tr>
+<tr class="even">
+<td><strong>Any level</strong></td>
+<td>Cap any long run at about <strong>3 h</strong>, whatever the
+distance. If 29 km would take you longer than that, stop at 3 h.</td>
+</tr>
+<tr class="odd">
+<td><strong>Body weight</strong></td>
+<td>Every macro target is per kg, so multiply by your real weight
+(Section 5).</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-18-weeks-is-split-the-way-it-is">Why 18 weeks is split the
+way it is</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Weeks</th>
+<th>Dates</th>
+<th>Length</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base</td>
+<td>1–5</td>
+<td>Nov 30 – Jan 3</td>
+<td>5 weeks</td>
+</tr>
+<tr class="even">
+<td>Build</td>
+<td>6–10</td>
+<td>Jan 4 – Feb 7</td>
+<td>5 weeks</td>
+</tr>
+<tr class="odd">
+<td>Race-specific</td>
+<td>11–16</td>
+<td>Feb 8 – Mar 21</td>
+<td>6 weeks</td>
+</tr>
+<tr class="even">
+<td>Taper</td>
+<td>17–18</td>
+<td>Mar 22 – Apr 4</td>
+<td>2 weeks</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The base phase is shortened.</strong> For someone coming from
+about 25–30 km/week, a full aerobic base would ideally run 6–10 weeks. I
+gave it 5, and one of those is a holiday recovery week. The reason is
+that a 30K with late hills rewards race-specific long runs and hill
+strength most, and those need about 6 weeks, while the taper needs 2. To
+make up for the short base, it is not pure easy running: strides, light
+fartlek and steady Z3 work start in week 2, so the build phase doesn't
+jump from nothing to hard. Your gym and basketball fitness also gives
+you a general base that a pure beginner wouldn't have.</p>
+<h3 id="principles-this-plan-draws-on">Principles this plan draws
+on</h3>
+<p>These are described in general terms. <strong>None of these coaches
+has reviewed or endorsed this plan.</strong></p>
+<ul>
+<li><strong>Nick Bare and other hybrid athletes.</strong> In public
+content, Bare is closely linked with concurrent training: lifting and
+running seriously in the same week. Ideas commonly associated with him
+include doing most running at easy, conversational Zone 2 effort;
+letting the goal event decide which discipline leads in a given block;
+keeping hard days hard and easy days easy; and fuelling (especially
+carbohydrate) to match the training. I'm confident about the
+concurrent-training and Zone-2 emphasis. I'm less sure he states every
+other point in these exact terms, so read them as the general hybrid
+approach rather than quotes.</li>
+<li><strong>Chris McClung.</strong> He is a coach with Rogue Running in
+Austin and co-hosts the <em>On Coaching</em> podcast with Steve Magness.
+Themes in that coaching circle include consistency over standout
+workouts, individualizing to the athlete in front of you, running hills
+and heat by effort rather than pace, and adding race-specific work
+progressively. <strong>I can't verify which of these he has personally
+stated in these terms</strong>, so read them as the general approach of
+that circle, not as his positions.</li>
+<li><strong>Other distance coaches (well-documented methods):</strong>
+<ul>
+<li>Jack Daniels: training paces derived from a recent race (VDOT).</li>
+<li>Pete Pfitzinger: long runs with goal-pace segments, and
+lactate-threshold runs.</li>
+<li>Renato Canova: general work early, increasingly race-specific work
+closer to the race.</li>
+<li>Stephen Seiler (research): roughly 80% of training at low
+intensity.</li>
+<li>Steve Magness: stress + rest = adaptation.</li>
+</ul></li>
+</ul>
+<hr />
+<h2 id="1-crossfit-or-goodlife">1. CrossFit or GoodLife?</h2>
+<h3 id="recommendation">Recommendation</h3>
+<p><strong>GoodLife as the main strength venue. Use CrossFit only once a
+week, scaled, in the base phase (weeks 1–5). From week 6 to race day,
+use GoodLife only.</strong></p>
+<h3 id="comparison">Comparison</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Factor</th>
+<th>CrossFit class</th>
+<th>GoodLife session</th>
+<th>Edge for a 30K</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Fatigue added to running</strong></td>
+<td>High and unpredictable. WODs are usually metabolic and near failure,
+and include eccentric-heavy movements (wall balls, lunges, burpees). The
+group pace pushes you past your plan.</td>
+<td>Low to moderate, and you choose it. You can stop at 2–3 reps in
+reserve and keep sessions to 40–50 min.</td>
+<td><strong>GoodLife</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Load control</strong></td>
+<td>Programmed by the coach. Scaling is possible, but you don't control
+the exercises, order, volume or conditioning piece.</td>
+<td>Full control of exercise, sets, reps, load, rest and timing. That
+makes it easy to scale down in recovery weeks and the taper.</td>
+<td><strong>GoodLife</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Impact and jumping</strong></td>
+<td>Frequent box jumps, double-unders, burpees and running intervals,
+<strong>all on top of Monday basketball</strong>, which already supplies
+a large dose of jumping and cutting.</td>
+<td>Close to zero unless you add it. Lower-impact conditioning (bike,
+rower, ski erg) is available.</td>
+<td><strong>GoodLife</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Running-specific strength</strong></td>
+<td>Good general strength and power. Bilateral barbell and conditioning
+bias. Little targeted single-leg, calf/soleus, or hip-stability
+work.</td>
+<td>You can target what a 30K with late hills needs: single-leg strength
+(split squats, step-ups), heavy calf/soleus work, hamstrings, hip
+abductors and isometrics.</td>
+<td><strong>GoodLife</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Scheduling</strong></td>
+<td>Fixed class times. Hard to place a session 6+ hours after a run or
+skip it in a taper week.</td>
+<td>Open hours. Easy to lift in the PM after an AM run.</td>
+<td><strong>GoodLife</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Motivation, community, general fitness</strong></td>
+<td>Strong.</td>
+<td>Depends on you.</td>
+<td>CrossFit</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="why-tied-to-the-30k-goal">Why, tied to the 30K goal</h3>
+<p>A 30K is mostly an aerobic event. The weak point is the hills between
+roughly 17.5 km and the finish, run on tired legs. What wins that
+section is fresh legs for the key long runs, enough aerobic volume, and
+strong calves, quads and hips for climbing and controlled descending.
+CrossFit's main costs are extra fatigue and jumping, and both work
+directly against the first two of those. GoodLife lets you build the
+third without those costs.</p>
+<h3 id="the-mixed-schedule">The mixed schedule</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Weeks</th>
+<th>Wednesday PM (stacked on the quality run)</th>
+<th>Thursday (non-running day)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1–3, 5 (base)</td>
+<td><strong>CrossFit class, scaled:</strong> swap jumps for step-ups,
+single-unders or bike; no running in the WOD; cap the WOD at RPE 7–8; no
+1-rep maxes</td>
+<td><strong>GoodLife B</strong> (moderate)</td>
+</tr>
+<tr class="even">
+<td>4 (recovery)</td>
+<td>Off</td>
+<td><strong>GoodLife B</strong> only</td>
+</tr>
+<tr class="odd">
+<td>6–16</td>
+<td><strong>GoodLife A</strong> (heavier lower body)</td>
+<td><strong>GoodLife B</strong></td>
+</tr>
+<tr class="even">
+<td>17–18 (taper)</td>
+<td>GoodLife light, week 17 only</td>
+<td>Mobility only</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why CrossFit fits early:</strong> in base, running volume and
+intensity are at their lowest, so you have spare capacity to absorb a
+class. <strong>Why it goes after week 5:</strong> from week 6 the
+Wednesday run becomes hill repeats and threshold work, and stacking a
+WOD on top would cut into Saturday's long run.</p>
+<h3 id="what-would-change-my-recommendation">What would change my
+recommendation</h3>
+<ul>
+<li><strong>Your box offers a strength-only or barbell class, or open
+gym where you run your own program.</strong> That is as good as
+GoodLife, so use whichever is more convenient.</li>
+<li><strong>You have years of CrossFit, recover well, and already run
+40+ km/week injury-free.</strong> Keep one scaled class a week through
+week 10, then switch.</li>
+<li><strong>Adherence depends on the class community.</strong> Keep one
+scaled class a week through the build. It's better to do a session
+you'll actually show up for.</li>
+<li><strong>You have a history of shin splints, stress fracture,
+Achilles or plantar fascia problems.</strong> Use GoodLife only,
+starting in week 1. The extra jumping isn't worth the risk.</li>
+<li><strong>You quit basketball.</strong> CrossFit's jumping would then
+matter less, and one class a week through the build would be
+reasonable.</li>
+</ul>
+<hr />
+<h2 id="2-phase-overview">2. Phase overview</h2>
+<h3 id="summary-table">Summary table</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Weeks</th>
+<th>Purpose</th>
+<th>Weekly run volume <span class="tag c" title="Confirm this number">C</span></th>
+<th>Long-run progression <span class="tag c" title="Confirm this number">C</span></th>
+<th>Quality sessions</th>
+<th>Strength focus</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Base</strong></td>
+<td>1–5</td>
+<td>Aerobic base, tissue tolerance, a routine that fits around
+basketball; set zones and paces</td>
+<td>25–36 km</td>
+<td>12 → 13 → 15 → (11) → 16 km, all easy</td>
+<td>5K time trial, strides, short fartlek, steady Z3, short hill
+sprints</td>
+<td>General strength and tolerance: CrossFit (scaled) + GoodLife B, RPE
+6–7</td>
+</tr>
+<tr class="even">
+<td><strong>Build</strong></td>
+<td>6–10</td>
+<td>Raise threshold, build hill strength, extend the long run</td>
+<td>32–47 km</td>
+<td>18 → 20 → (14) → 22 → 23 km, some with Z3 finishes</td>
+<td>Hill repeats (60–75 s), threshold intervals, 5K retest</td>
+<td>Maximal strength: heavy, low-rep lower body (RPE 7–8); single-leg
+and calf strength</td>
+</tr>
+<tr class="odd">
+<td><strong>Race-specific</strong></td>
+<td>11–16</td>
+<td>Practise race pace on hills and tired legs; rehearse fuelling; peak
+long run</td>
+<td>37–54 km</td>
+<td>24 → (16) → 26 → 28 → <strong>29</strong> → 22 km, with race-pace
+segments and course simulations</td>
+<td>Long hills (90 s – 3 min), rolling race-pace tempo, threshold,
+course-simulation long runs</td>
+<td>Maintain: low volume, still heavy, never to failure, 30–40 min</td>
+</tr>
+<tr class="even">
+<td><strong>Taper</strong></td>
+<td>17–18</td>
+<td>Shed fatigue, keep sharpness, carb-load, race</td>
+<td>~37 → ~22 + race</td>
+<td>16 km (5 at race pace) → race</td>
+<td>Short race-pace reps and strides</td>
+<td>One light session in week 17, then mobility only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Parentheses mark recovery weeks.</p>
+<h3 id="phase-detail">Phase detail</h3>
+<p><strong>Base (weeks 1–5)</strong></p>
+<ul>
+<li><strong>Wednesday:</strong> a 5K time trial in week 1 sets your
+zones. After that: fartlek, then steady Z3, then short hill sprints of
+6–8 × 10 s (introduced in week 5).</li>
+<li><strong>Strides</strong> (4–6 × 20 s, fast but relaxed) on Tuesday
+and Friday from week 2.</li>
+<li><strong>Fuelling:</strong> start practising on long runs over 75
+min.</li>
+</ul>
+<p><strong>Build (weeks 6–10)</strong></p>
+<ul>
+<li><strong>Hill repeats:</strong> 60–75 s at RPE 8 on a 4–7% grade, jog
+down.</li>
+<li><strong>Threshold:</strong> 3 × 10 min, progressing to 2 × 15 min in
+Z4.</li>
+<li><strong>Long runs:</strong> some finish with 3–4 km of steady Z3;
+one is run on a hilly route at easy effort.</li>
+<li><strong>5K retest in week 8</strong> to update paces.</li>
+</ul>
+<p><strong>Race-specific (weeks 11–16)</strong></p>
+<ul>
+<li>The long run becomes the main session: race-pace (RP) blocks, then
+two course simulations that put rolling hills at RP effort around km
+19–26, the same place the race puts them.</li>
+<li><strong>Wednesday:</strong> long hills, a rolling-route tempo at RP
+effort, or threshold.</li>
+<li>Peak long run is <strong>29 km on Saturday, March 13</strong>, three
+weeks before the race.</li>
+</ul>
+<p><strong>Taper (weeks 17–18)</strong></p>
+<ul>
+<li><strong>Volume:</strong> down about 30% in week 17, then about 60%
+in race week before the race itself.</li>
+<li><strong>Intensity:</strong> short race-pace reps keep you
+sharp.</li>
+<li><strong>Strength and basketball:</strong> strength is cut to one
+light session. Basketball is modified in week 17 and skipped in race
+week.</li>
+</ul>
+<h3 id="recovery-weeks">Recovery weeks</h3>
+<div class="scroll"><table>
+<tbody>
+<tr class="odd">
+<td><strong>When</strong></td>
+<td>Every 4th week: <strong>week 4 (Dec 21), week 8 (Jan 18), week 12
+(Feb 15)</strong>. Week 16 is a smaller step-down (about −15%) leading
+into the taper.</td>
+</tr>
+<tr class="even">
+<td><strong>Running volume</strong></td>
+<td><strong>−20 to −30%</strong> from the previous week. In this plan:
+34 → 25, 42 → 32, 49 → 37 km.</td>
+</tr>
+<tr class="odd">
+<td><strong>Long run</strong></td>
+<td>About <strong>−30%</strong> and all easy.</td>
+</tr>
+<tr class="even">
+<td><strong>Quality</strong></td>
+<td>Keep one short session at the usual intensity, about half the usual
+volume. Week 8 uses this slot for the 5K retest while you're fresh.</td>
+</tr>
+<tr class="odd">
+<td><strong>Strength</strong></td>
+<td>One session at about 60% of normal volume.</td>
+</tr>
+<tr class="even">
+<td><strong>Basketball</strong></td>
+<td>Keep it, at whatever intensity feels right.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Week 4 lands on Christmas week and week 12 on Ontario's Family Day
+week (Mon Feb 15), which should make both easier to protect.
+<strong><span class="tag c" title="Confirm this number">C</span></strong> Move them if your holidays fall differently.</p>
+<h3 id="intensity-rpe-and-heart-rate-zones">Intensity: RPE and
+heart-rate zones</h3>
+<p>Until you send a result, train by <strong>RPE</strong> (1–10) and
+<strong>HR zone</strong>. Zones are best anchored to
+<strong>lactate-threshold HR (LTHR)</strong>. The %HRmax column is a
+rougher fallback. <strong>Don't use 220 − age</strong>; it can be off by
+10–15 bpm.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Zone</th>
+<th>Name</th>
+<th>RPE</th>
+<th>Talk test</th>
+<th>% LTHR</th>
+<th>≈ % HRmax</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Z1</td>
+<td>Recovery</td>
+<td>1–2</td>
+<td>Full conversation, nose breathing</td>
+<td>&lt; 85%</td>
+<td>&lt; 70%</td>
+<td>Warm-ups, cool-downs, shake-outs</td>
+</tr>
+<tr class="even">
+<td>Z2</td>
+<td>Easy / aerobic</td>
+<td>3–4</td>
+<td>Full sentences</td>
+<td>85–89%</td>
+<td>70–80%</td>
+<td>Most running; long runs</td>
+</tr>
+<tr class="odd">
+<td>Z3</td>
+<td>Steady / tempo</td>
+<td>5–6</td>
+<td>Short sentences</td>
+<td>90–94%</td>
+<td>80–87%</td>
+<td>Steady finishes; <strong>30K race pace sits mostly
+here</strong></td>
+</tr>
+<tr class="even">
+<td>Z4</td>
+<td>Threshold</td>
+<td>7–8</td>
+<td>A few words</td>
+<td>95–100%</td>
+<td>87–92%</td>
+<td>Threshold intervals, hill repeats</td>
+</tr>
+<tr class="odd">
+<td>Z5</td>
+<td>VO₂ / speed</td>
+<td>9–10</td>
+<td>Can't talk</td>
+<td>&gt; 100%</td>
+<td>&gt; 92%</td>
+<td>5K TT, hill sprints, strides</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>30K race effort <span class="tag c" title="Confirm this number">C</span>:</strong> about RPE 6–7 for the first 20
+km, with HR in upper Z3 to low Z4 (about 90–96% LTHR). It rises to RPE
+8–9 over the final hills. For runners finishing in 2:30–3:15, race
+effort usually sits nearer Z3 than Z4.</p>
+<p><strong>Finding your LTHR:</strong> run a solo 30-min time trial on a
+flat route at the best even effort you can hold. Your average HR over
+the <strong>last 20 minutes</strong> is a reasonable LTHR estimate, and
+your average pace is close to threshold pace.</p>
+<h3 id="turning-zones-into-pace-targets-once-you-send-a-result">Turning
+zones into pace targets once you send a result</h3>
+<ol type="1">
+<li><p><strong>Use a recent, all-out result</strong> from the last 8
+weeks: 5K, 10K or half marathon. The week 1 time trial also works. Run
+it on a flat course in decent weather.</p></li>
+<li><p><strong>Predict your 30K pace <span class="tag c" title="Confirm this number">C</span>.</strong> Riegel's formula, T₂
+= T₁ × (D₂/D₁)^1.06, gives the first number below. I've added 1–3% for
+the late hills and because Riegel tends to be optimistic for
+less-trained runners:</p>
+<ul>
+<li>From a <strong>half marathon:</strong> 30K pace ≈ HM pace ×
+<strong>1.02–1.05</strong></li>
+<li>From a <strong>10K:</strong> 30K pace ≈ 10K pace ×
+<strong>1.07–1.10</strong></li>
+<li>From a <strong>5K:</strong> 30K pace ≈ 5K pace ×
+<strong>1.11–1.15</strong></li>
+</ul></li>
+<li><p><strong>Derive the training paces:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Training pace</th>
+<th>Rule of thumb</th>
+<th>Example: 10K in 50:00 (5:00/km). Illustrative only, not your
+numbers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>30K race pace (RP)</td>
+<td>See step 2</td>
+<td>≈ 5:21–5:30 /km</td>
+</tr>
+<tr class="even">
+<td>Easy (Z2)</td>
+<td>RP + 60–90 s/km</td>
+<td>≈ 6:25–7:00 /km</td>
+</tr>
+<tr class="odd">
+<td>Steady (Z3)</td>
+<td>RP + 10–20 s/km</td>
+<td>≈ 5:35–5:50 /km</td>
+</tr>
+<tr class="even">
+<td>Threshold (Z4)</td>
+<td>10K pace + 10–15 s/km (≈ HM pace)</td>
+<td>≈ 5:10–5:15 /km</td>
+</tr>
+<tr class="odd">
+<td>Interval / hill effort (Z5)</td>
+<td>≈ 5K pace (10K pace − 10–15 s/km)</td>
+<td>≈ 4:45–4:50 /km</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can also put the result into a VDOT-style calculator (Daniels'
+method) and use its E, M, T and I paces. Treat its marathon pace as a
+little slower than your 30K pace.</p></li>
+<li><p><strong>Rules for using paces:</strong></p>
+<ul>
+<li>On easy days, HR wins. If the pace says one thing and Z2 HR says
+slower, go slower.</li>
+<li><strong>On hills, run effort, not pace.</strong> RP effort uphill
+can be 20–40+ s/km slower, and that's correct.</li>
+<li>Retest in <strong>week 8</strong>, and with a tune-up race in week
+14 if you run one. Update the paces each time.</li>
+<li>In cold, wind, snow or treadmill running, go by effort.</li>
+</ul></li>
+</ol>
+<h3 id="course-profile-and-hill-work">Course profile and hill work</h3>
+<p><strong>What I'm confident about:</strong></p>
+<ul>
+<li>The first ~10 km runs east from downtown Hamilton along Burlington
+Street through the industrial district. It's flat and fast.</li>
+<li>The course then runs along the Beach Strip, which is flat and
+<strong>exposed to wind off Lake Ontario</strong>, and crosses to
+Burlington.</li>
+<li>It turns onto <strong>North Shore Boulevard at about 17.5
+km</strong>. From there the hills <strong>roll almost without a
+break</strong>.</li>
+<li>The race's own FAQ singles out <strong>Valley Inn Road as "the big
+one"</strong>, late in the race.</li>
+</ul>
+<p><strong>What I'm not sure about</strong> (check the <strong>official
+2027 course map, elevation chart and GPX on bayrace.com</strong>; the
+site says 2027 details are "coming soon"):</p>
+<ul>
+<li>The exact kilometre of the Valley Inn hill. My understanding is
+roughly <strong>km 26–27</strong>, but I couldn't confirm it.</li>
+<li>Where the Burlington canal lift bridge crossing falls, and whether
+its deck is still grated or covered on race day.</li>
+<li>The climb toward York Blvd after Valley Inn.</li>
+<li>The finish location. The official site's text mentions both the
+downtown arena and a Murray St &amp; Hughson St finish, so it may have
+changed.</li>
+<li>The 2027 start time. Previous editions started in the morning; the
+exact time is <strong><span class="tag c" title="Confirm this number">C</span></strong>.</li>
+</ul>
+<p><strong>What the course means for training:</strong></p>
+<ul>
+<li>The first 17 km are flat and wind-exposed, so practise <strong>even,
+controlled RP running on flat routes</strong>, holding back early.</li>
+<li>The <strong>last ~12 km are rolling with a steep late
+climb</strong>, so the key skill is holding RP <em>effort</em> on climbs
+when tired, then using the descents to recover without hammering your
+quads.</li>
+<li>Late March and early April can be cold and windy, so do some long
+runs in conditions like these.</li>
+</ul>
+<p><strong>Hill work by phase:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Hill session</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base (wk 5)</td>
+<td>6–8 × 10 s steep hill sprints, full recovery</td>
+<td>Power and tendon stiffness, low fatigue</td>
+</tr>
+<tr class="even">
+<td>Build (wk 6, 9)</td>
+<td>6–8 × 60–75 s at RPE 8 on a 4–7% grade, jog down</td>
+<td>Hill-specific strength and VO₂</td>
+</tr>
+<tr class="odd">
+<td>Build (wk 10)</td>
+<td>Long run on a hilly route at easy effort</td>
+<td>Get used to repeated climbs</td>
+</tr>
+<tr class="even">
+<td>Race-specific (wk 11)</td>
+<td>5 × 2 min at RPE 7–8 + <strong>controlled downhill
+strides</strong></td>
+<td>Longer climbs; descending technique</td>
+</tr>
+<tr class="odd">
+<td>Race-specific (wk 13)</td>
+<td>30 min continuous at RP effort on a rolling route</td>
+<td>Hold effort over terrain</td>
+</tr>
+<tr class="even">
+<td>Race-specific (wk 14)</td>
+<td>5 km steady, then 6 × 90 s hills at RPE 8</td>
+<td>Hills on tired legs</td>
+</tr>
+<tr class="odd">
+<td>Race-specific (wk 14, 15)</td>
+<td><strong>Course-simulation long runs</strong> with hills at RP effort
+around km 19–26</td>
+<td>The race's actual demand</td>
+</tr>
+<tr class="even">
+<td>Race-specific (wk 16)</td>
+<td>5 × 3 min at RPE 7, the last hill session</td>
+<td>Sharpen without fatigue</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hill technique:</strong></p>
+<ul>
+<li><strong>Uphill:</strong> shorter steps, quick cadence, tall posture,
+eyes up the hill.</li>
+<li><strong>Downhill:</strong> lean slightly forward, quick light steps.
+Don't brake with straight legs.</li>
+<li><strong>No hills nearby, or icy roads:</strong> use a treadmill at
+4–7% incline for repeats, and 1–3% rolling changes for rolling tempos.
+Then run the descents outdoors when conditions allow.</li>
+<li><strong>If you can get to the course,</strong> run North Shore Blvd
+and Valley Inn Rd in a week 13–15 long run.</li>
+</ul>
+<h3 id="strength-across-the-phases">Strength across the phases</h3>
+<p>Strength A is on Wednesday PM, <strong>at least 6 h after the quality
+run</strong>. Run first: running is the priority in this block. Strength
+B is on Thursday.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Strength A (Wed PM)</th>
+<th>Strength B (Thu)</th>
+<th>Load / volume</th>
+<th>Jumping and plyos</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Base, wk 1–5</strong></td>
+<td><strong>CrossFit class, scaled</strong> (see Section 1). On GoodLife
+instead: trap-bar deadlift or back squat 3 × 6–8, Bulgarian split squat
+3 × 8/leg, RDL 3 × 8, standing calf raise 3 × 12–15, pull-ups or
+rows</td>
+<td><strong>Upper and stability:</strong> push and pull, step-ups,
+single-leg RDL, bent-knee (soleus) calf raise, side plank, Copenhagen
+plank, dead bug. Optional 15–20 min easy bike or rower</td>
+<td>RPE 6–7, 2–3 reps in reserve. 45–60 min. Build tolerance and avoid
+heavy soreness</td>
+<td>Basketball covers jumping. Scale CrossFit jumps to step-ups</td>
+</tr>
+<tr class="even">
+<td><strong>Build, wk 6–10</strong></td>
+<td><strong>Heavy:</strong> trap-bar deadlift or squat 4 × 4–5,
+Bulgarian split squat 3 × 6/leg, heavy standing + seated calf raise 3 ×
+8–10, hip thrust 3 × 6–8, pulls</td>
+<td>As base, with more load. Add 3 × 30–45 s isometric calf / wall-sit
+holds</td>
+<td>RPE 7–8, about 2 RIR. 45–55 min. Fewer reps, heavier</td>
+<td>Optional 2 × 15 low pogo hops on Wed, <strong>only</strong> in a
+week without basketball</td>
+</tr>
+<tr class="odd">
+<td><strong>Race-specific, wk 11–16</strong></td>
+<td><strong>Maintain:</strong> main lift 2–3 × 3–4 at RPE 7, split squat
+2 × 6/leg, calf raise 2 × 8, core</td>
+<td>20–30 min: hips, calves, core, upper body. No new exercises</td>
+<td>Volume down about 40%, intensity held. <strong>Never to
+failure.</strong> No new eccentric-heavy work (the downhills already
+supply it). Last heavy-ish A session: <strong>Wed Mar 17</strong></td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td><strong>Taper, wk 17</strong></td>
+<td>One light session <strong>Wed Mar 24</strong>, 11 days out: main
+lift 2 × 3 at RPE 6, calf raise 2 × 8, core</td>
+<td>Mobility only</td>
+<td>About 60% less volume than normal</td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td><strong>Race week, wk 18</strong></td>
+<td><strong>No lifting.</strong> 10–15 min of activation Mon–Tue: glute
+bridges, band walks, calf isometrics</td>
+<td>—</td>
+<td>—</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td><strong>Recovery weeks 4, 8, 12</strong></td>
+<td>One session only, at about 60% volume</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How strength is cut before the race:</strong> the full
+program runs through week 10. From week 11, volume drops about 40% while
+the weights stay heavy, which keeps strength with little fatigue. Week
+16 has the last heavy session. Week 17 has one light session 11 days
+out. Race week has no lifting. Heavy loading stops early because it can
+take 72 h or more to recover from, and it shouldn't overlap with the
+last key long runs or the race.</p>
+<h3 id="fuelling-practice-on-long-runs">Fuelling practice on long
+runs</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Long-run length</th>
+<th>Carbohydrate per hour <span class="tag c" title="Confirm this number">C</span></th>
+<th>What to practise</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base</td>
+<td>60–100 min</td>
+<td><strong>30–45 g/h</strong> on runs &gt; 75 min</td>
+<td>First intake at 30–40 min. Try one gel or chew product. Note how
+your gut responds</td>
+</tr>
+<tr class="even">
+<td>Build</td>
+<td>100–140 min</td>
+<td><strong>45–60 g/h</strong></td>
+<td>Every 20–30 min. Do a sweat-rate test (below). Practise drinking
+while running</td>
+</tr>
+<tr class="odd">
+<td>Race-specific</td>
+<td>140–180 min</td>
+<td><strong>60–90 g/h</strong></td>
+<td>The exact race products and timing. For more than about 60 g/h, use
+products with glucose + fructose (2:1). Find out which drink and gels
+the 2027 race serves <strong><span class="tag c" title="Confirm this number">C</span></strong>, and practise with them or
+carry your own</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Sweat-rate test:</strong> weigh yourself without clothes
+before and after a 60-min run. Sweat rate (L/h) = kg lost + litres
+drunk. Aim to replace about 50–80% of it and keep total loss under about
+2% of body weight. A common starting range is 400–800 mL/h fluid with
+300–600 mg/h sodium <strong><span class="tag c" title="Confirm this number">C</span></strong>, but your sweat test should set
+it.</li>
+<li><strong>Dress rehearsals (weeks 14–15):</strong> start at the race's
+start time <strong><span class="tag c" title="Confirm this number">C</span></strong>, eat your planned race breakfast, wear
+race kit and shoes, and follow the race fuelling plan exactly.</li>
+<li><strong>Race-day fuelling plan:</strong> take one gel about 15 min
+before the start. Then take about 60–90 g/h from about 20–30 min in, for
+example a gel every 20–25 min plus sips of sports drink. <strong>Take a
+gel at about km 16–17</strong>, before North Shore Blvd, so it's
+absorbed by the time you reach the hills.</li>
+</ul>
+<hr />
+<h2 id="3-typical-weekly-template-build--race-specific-week">3. Typical
+weekly template (build / race-specific week)</h2>
+<p><strong>Rest day: Sunday.</strong> The six training days are Monday
+to Saturday. <strong>Basketball counts as one of the six training days,
+and it counts as a hard session.</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Day</th>
+<th>Session</th>
+<th>Intensity</th>
+<th>Day type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Mon</strong></td>
+<td><strong>Earlier in the day:</strong> 10 min mobility + optional
+20–30 min easy run in the AM (build and race-specific only, if your legs
+have recovered from Saturday). Optional 20 min upper body / core.
+<strong>No lower-body lifting, no intervals.</strong> <strong>7 PM:
+basketball.</strong></td>
+<td>Run Z1–Z2. Basketball = hard</td>
+<td><strong>HARD</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Tue</strong></td>
+<td>Easy run 40–60 min. 4–6 × 20 s strides only if your legs feel
+normal. 10 min mobility. Can be an evening run if you slept badly after
+basketball</td>
+<td>Z1–Z2, RPE 3–4</td>
+<td><strong>EASY</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Wed</strong></td>
+<td><strong>AM: quality run</strong> (phase-specific, see Section 4).
+<strong>PM, at least 6 h later: Strength A</strong> (CrossFit in base,
+GoodLife from week 6)</td>
+<td>Run Z3–Z5. Lift RPE 7–8</td>
+<td><strong>HARD</strong> (stacked)</td>
+</tr>
+<tr class="even">
+<td><strong>Thu</strong></td>
+<td><strong>Non-running day: GoodLife Strength B.</strong> Upper body,
+core, single-leg stability, calves. No heavy lower body. Optional 15–20
+min easy bike or rower</td>
+<td>RPE 5–6</td>
+<td><strong>MODERATE</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Fri</strong></td>
+<td>Easy run 30–45 min + 4–6 strides. Prepare long-run fuel and kit</td>
+<td>Z1–Z2</td>
+<td><strong>EASY</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Sat</strong></td>
+<td><strong>Long run</strong>, phase-specific, with fuelling
+practice</td>
+<td>Mostly Z2, RP segments later in the plan</td>
+<td><strong>HARD</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Sun</strong></td>
+<td><strong>REST.</strong> Walk, mobility, sleep, meal prep</td>
+<td>—</td>
+<td><strong>REST</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hard days are Monday, Wednesday and Saturday, and no two are
+back to back.</strong> Sunday's rest separates the Saturday long run
+from Monday basketball. Wednesday stacks the hard run and the heavy lift
+on one day so the days either side stay easy. A 7-day week can't fit
+more than three spaced hard days, so heavy lifting goes on a day that is
+already hard rather than on an easy day.</p>
+<h3 id="how-basketball-shapes-monday-tuesday-and-the-taper">How
+basketball shapes Monday, Tuesday and the taper</h3>
+<ul>
+<li><p><strong>Monday before the game:</strong> keep it light. You need
+fresh legs and enough fuel for an hour or more of jumping and cutting.
+Base phase: mobility and optional upper body only. Build and
+race-specific: an optional easy 20–30 min run in the morning (it counts
+toward weekly volume). Never lift legs or run intervals on Monday. Eat a
+carb-based meal about 2–3 h before tip-off, and warm up properly (ankle
+mobility, lateral shuffles, build-up sprints). An ankle brace or tape is
+a good idea; a sprain is the biggest risk to this plan.</p></li>
+<li><p><strong>Tuesday after the game:</strong> easy only. Late games
+often hurt sleep and leave calves and quads sore from landings, so no
+hills, tempo or lifting. Add strides only if your legs feel normal. If
+you tweaked an ankle or knee, swap the run for easy cycling or
+rest.</p></li>
+<li><p><strong>The weekly impact budget:</strong> basketball already
+gives you a weekly dose of plyometric loading. That's why this plan adds
+almost no extra jumping in the gym, and why CrossFit's jumping is scaled
+out.</p></li>
+<li><p><strong>Taper:</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Week</th>
+<th>Basketball</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Week 16 (Mar 15)</td>
+<td><strong>Keep it.</strong></td>
+</tr>
+<tr class="even">
+<td>Week 17 (Mar 22)</td>
+<td><strong>Modify it:</strong> half-court or shoot-around, about 45 min
+or less, no all-out defending. Skip it if the game is competitive and
+you won't hold back.</td>
+</tr>
+<tr class="odd">
+<td>Week 18 (Mar 29, race week)</td>
+<td><strong>Skip it.</strong> The ankle-sprain and soreness risk gains
+you nothing 6 days before the race.</td>
+</tr>
+<tr class="even">
+<td>After the race (Mon Apr 5)</td>
+<td>Skip. <strong>Return Monday April 12.</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>If you run the optional half-marathon tune-up on Sunday, March 7,
+skip or go very light at basketball on Monday, March 8.</p></li>
+</ul>
+<hr />
+<h2 id="4-week-by-week-progression">4. Week-by-week progression</h2>
+<p>Monday is the week's start date. "LR" is the Saturday long run.
+<strong>RP</strong> = 30K race-pace effort. Strength:
+<strong>CF</strong> = CrossFit (scaled), <strong>GL-A / GL-B</strong> =
+GoodLife sessions. In the volume column, the race-week figure is the
+running before race day; the 30 km race is extra.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Wk</th>
+<th>Starts (Mon)</th>
+<th>Phase</th>
+<th>Run volume (km) <span class="tag c" title="Confirm this number">C</span></th>
+<th>Long run, Saturday (km) <span class="tag c" title="Confirm this number">C</span></th>
+<th>Key sessions</th>
+<th>Strength</th>
+<th>Recovery week?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Nov 30, 2026</td>
+<td>Base</td>
+<td>28</td>
+<td>12 easy</td>
+<td><strong>Wed: 5K time trial</strong> (sets zones and paces; skip if
+you send a race from the last 6 weeks). Tue: 4 strides</td>
+<td>Wed CF + Thu GL-B</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Dec 7</td>
+<td>Base</td>
+<td>31</td>
+<td>13 easy</td>
+<td>Wed: fartlek 8 × 1 min RPE 7 / 1 min easy. Tue/Fri strides</td>
+<td>Wed CF + Thu GL-B</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Dec 14</td>
+<td>Base</td>
+<td>34</td>
+<td>15 easy; fuel 30–45 g/h</td>
+<td>Wed: 3 × 8 min Z3 (RPE 6) / 2 min jog</td>
+<td>Wed CF + Thu GL-B</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Dec 21</td>
+<td>Base</td>
+<td>25</td>
+<td>11 easy</td>
+<td>Wed: 6 × 1 min RPE 7 + strides. Holiday-flexible</td>
+<td>GL-B × 1</td>
+<td><strong>Yes</strong> (−26%)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Dec 28</td>
+<td>Base</td>
+<td>36</td>
+<td>16 easy</td>
+<td>Wed: 4 × 6 min Z3–Z4 + 6 × 10 s hill sprints</td>
+<td>Wed CF + Thu GL-B</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Jan 4, 2027</td>
+<td>Build</td>
+<td>39</td>
+<td>18; last 3 km Z3</td>
+<td><strong>Wed: hill repeats 6 × 60 s RPE 8</strong>, jog down</td>
+<td>GL-A + GL-B</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Jan 11</td>
+<td>Build</td>
+<td>42</td>
+<td>20 easy; fuel 45–60 g/h</td>
+<td>Wed: threshold 3 × 10 min Z4 / 2 min</td>
+<td>GL-A + GL-B</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Jan 18</td>
+<td>Build</td>
+<td>32</td>
+<td>14 easy</td>
+<td><strong>Wed: 5K retest</strong> (update paces). Sweat-rate test this
+week</td>
+<td>GL-A × 1 (light)</td>
+<td><strong>Yes</strong> (−24%)</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Jan 25</td>
+<td>Build</td>
+<td>45</td>
+<td>22; last 4 km Z3</td>
+<td><strong>Wed: hill repeats 8 × 75 s RPE 8</strong></td>
+<td>GL-A + GL-B</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Feb 1</td>
+<td>Build</td>
+<td>47</td>
+<td>23 on a <strong>hilly route</strong>, easy effort</td>
+<td>Wed: threshold 2 × 15 min Z4 / 3 min</td>
+<td>GL-A + GL-B</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Feb 8</td>
+<td>Race-specific</td>
+<td>49</td>
+<td>24: 12 easy, then <strong>3 × 3 km @ RP</strong> / 1 km easy, 1
+easy</td>
+<td><strong>Wed: long hills 5 × 2 min RPE 7–8</strong> + 4 controlled
+downhill strides</td>
+<td>GL-A + GL-B (short)</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Feb 15</td>
+<td>Race-specific</td>
+<td>37</td>
+<td>16 easy</td>
+<td>Wed: 4 × 5 min Z4 / 2 min</td>
+<td>GL × 1</td>
+<td><strong>Yes</strong> (−24%)</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Feb 22</td>
+<td>Race-specific</td>
+<td>51</td>
+<td>26: 16 easy, <strong>8 @ RP</strong>, 2 easy; fuel 60+ g/h</td>
+<td><strong>Wed: 30 min @ RP effort on a rolling route</strong></td>
+<td>GL-A + GL-B (short)</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Mar 1</td>
+<td>Race-specific</td>
+<td>53</td>
+<td><strong>28: course simulation 1.</strong> 18 easy-to-steady on flat,
+<strong>km 19–26 rolling hills @ RP effort</strong>, 2 steady.
+<em>Option: half-marathon tune-up race on Sun Mar 7 instead</em></td>
+<td>Wed: 5 km steady + <strong>6 × 90 s hills RPE 8</strong></td>
+<td>GL-A + GL-B (short)</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Mar 8</td>
+<td>Race-specific</td>
+<td>54</td>
+<td><strong>29 PEAK, dress rehearsal (Sat Mar 13):</strong> 10 easy,
+<strong>14 @ RP (last 6 on hills)</strong>, 5 steady. Race breakfast,
+kit and fuel at 60–90 g/h</td>
+<td>Wed: 3 × 2 km @ threshold / 2 min</td>
+<td>GL-A + GL-B (short)</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>16</td>
+<td>Mar 15</td>
+<td>Race-specific</td>
+<td>46</td>
+<td>22: 10 easy, <strong>10 @ RP</strong>, 2 easy</td>
+<td>Wed: 5 × 3 min hills RPE 7 (last hill session)</td>
+<td><strong>Last heavy GL-A (Mar 17)</strong> + GL-B</td>
+<td>Step-down (−15%)</td>
+</tr>
+<tr class="odd">
+<td>17</td>
+<td>Mar 22</td>
+<td>Taper</td>
+<td>37</td>
+<td>16: 8 easy, <strong>5 @ RP</strong>, 3 easy</td>
+<td>Wed: 5 × 1 km @ RP / 1 min + 4 strides. <strong>Basketball
+modified</strong></td>
+<td>GL × 1 light (Wed Mar 24)</td>
+<td>Taper (−31%)</td>
+</tr>
+<tr class="even">
+<td>18</td>
+<td>Mar 29</td>
+<td>Taper / race</td>
+<td>~22 + race</td>
+<td><strong>RACE: Sun Apr 4, 30 km</strong></td>
+<td>Mon: <strong>no basketball</strong>. Tue: 8 km with 3 × 1 km @ RP.
+Wed: 6 easy. Thu: 5 easy + 4 strides. <strong>Fri: rest.</strong> Sat:
+3–4 km shake-out + 3 strides. Carb-load Fri–Sat</td>
+<td>Mobility only</td>
+<td>Race week</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Race week rest day:</strong> Sunday is race day, so the rest
+day moves to <strong>Friday, April 2</strong>.</p>
+<p><strong>Optional tune-up (week 14):</strong> a half marathon on
+<strong>Sunday, March 7</strong> can replace that Saturday's long run.
+Run it at RP to HM effort and add 3–5 km of easy cool-down. Burlington's
+Chilly Half has traditionally been held in early March; <strong>check
+its 2027 date <span class="tag c" title="Confirm this number">C</span></strong>. Rest Saturday instead, and skip or go very
+light at basketball on Monday, March 8.</p>
+<p><strong>Winter weeks (Dec–Feb):</strong> if roads are icy, move
+quality sessions to a treadmill (1% incline for flat work, 4–7% for
+hills). Long runs can be split into two runs on the same day as a last
+resort, but no more than about twice in the whole plan.</p>
+<h3 id="when-things-go-off-plan-adjustment-rules">When things go off
+plan: adjustment rules</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Situation</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Missed one easy run</strong></td>
+<td>Let it go. Don't make it up.</td>
+</tr>
+<tr class="even">
+<td><strong>Missed the Wednesday quality session</strong></td>
+<td>Do it Thursday instead of Strength B, but only if it leaves at least
+48 h before Saturday's long run. Otherwise skip it. Never stack two hard
+sessions to catch up.</td>
+</tr>
+<tr class="odd">
+<td><strong>Missed the Saturday long run</strong></td>
+<td>Do it Sunday only if you'll skip or go light at basketball on
+Monday. Otherwise skip it. Next week, repeat the missed distance rather
+than jumping to the planned one.</td>
+</tr>
+<tr class="even">
+<td><strong>Missed basketball</strong></td>
+<td>Nothing to do. You can do Monday's optional easy run.</td>
+</tr>
+<tr class="odd">
+<td><strong>Missed 1 week</strong> (illness, travel)</td>
+<td>Resume at about <strong>80%</strong> of your last completed week for
+3–4 days, then rejoin the plan. Repeat your last completed long run
+before progressing.</td>
+</tr>
+<tr class="even">
+<td><strong>Missed 2+ weeks</strong></td>
+<td>Resume at about <strong>60–70%</strong> with one quality session
+only for the first week. Drop the next recovery week if you need the
+time. Cap the peak long run at <strong>26 km</strong> if you lose 3+
+weeks after week 10.</td>
+</tr>
+<tr class="odd">
+<td><strong>Illness</strong></td>
+<td>Symptoms only above the neck (stuffy nose, mild sore throat): easy
+running only. Fever, chest symptoms, body aches or GI illness: no
+training. Return with 2–3 easy days before any quality.</td>
+</tr>
+<tr class="even">
+<td><strong>Signs of overreaching:</strong> morning resting HR 5–7+ bpm
+above your normal for 3+ days, HRV trending down, easy runs feeling 2
+RPE points harder at the same pace or HR, poor sleep, irritability,
+heavy legs lasting more than 3 days, worse workouts, loss of
+appetite</td>
+<td>Take 2–3 easy or rest days. Drop the next quality session and
+Strength A. Turn the week into a recovery week (−25%). Check your
+eating, because low energy availability is a common cause. If it lasts
+more than 2 weeks, see a physician.</td>
+</tr>
+<tr class="odd">
+<td><strong>Pain that changes your stride</strong> (limping, guarding, a
+different footstrike)</td>
+<td><strong>Stop the run and walk home.</strong> No running for 2–3
+days; cross-train only if pain-free (bike, pool). Return only when
+walking and hopping on that leg are pain-free and pain during running
+stays at 2/10 or below and isn't worse the next morning. <strong>See a
+physio or sports-medicine physician</strong> if pain lasts more than 3–5
+days, if there is pinpoint bone tenderness (shin, foot, hip), swelling,
+or pain when walking or at night. Those can be signs of a bone stress
+injury.</td>
+</tr>
+<tr class="even">
+<td><strong>Ankle sprain at basketball</strong></td>
+<td>Stop playing. Running only once you can walk and single-leg balance
+without pain. Get it assessed if you can't bear weight.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="5-daily-macros">5. Daily macros</h2>
+<blockquote>
+<p><strong>These are adjustable starting ranges, not medical or dietary
+advice.</strong> They are based on general sports-nutrition guidance for
+endurance and concurrent training. <strong>A registered dietitian or
+physician should confirm them</strong> if you have diabetes, kidney
+disease, gastrointestinal conditions, a history of disordered eating,
+are trying to lose or gain significant weight during the block, take
+medication affected by diet, or show signs of low energy availability
+(missed periods, frequent illness, stress fractures, persistent
+fatigue).</p>
+</blockquote>
+<h3 id="targets-per-kg-of-body-weight">Targets per kg of body
+weight</h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Day type</th>
+<th>Which days</th>
+<th>Carbs (g/kg)</th>
+<th>Protein (g/kg)</th>
+<th>Fat (g/kg)</th>
+<th>≈ Calories (kcal/kg)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Run + hard days</strong></td>
+<td>Mon (basketball), Wed (quality + lift), Sat (long run)</td>
+<td><strong>6–8</strong> (up to 8–10 on 25+ km long-run days)</td>
+<td><strong>1.6–2.0</strong></td>
+<td><strong>0.8–1.2</strong></td>
+<td><strong>~38–51</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Lighter days</strong></td>
+<td>Tue, Thu, Fri (easy run or moderate gym)</td>
+<td><strong>4–6</strong></td>
+<td><strong>1.6–2.0</strong></td>
+<td><strong>0.8–1.2</strong></td>
+<td><strong>~30–43</strong></td>
+</tr>
+<tr class="odd">
+<td><strong>Rest day</strong></td>
+<td>Sun</td>
+<td><strong>3–5</strong></td>
+<td><strong>1.6–2.0</strong></td>
+<td><strong>0.8–1.2</strong></td>
+<td><strong>~26–39</strong></td>
+</tr>
+<tr class="even">
+<td><strong>Carb-load days</strong></td>
+<td>Fri Apr 2 and Sat Apr 3</td>
+<td><strong>8–10</strong></td>
+<td><strong>1.2–1.6</strong></td>
+<td><strong>0.5–0.8</strong></td>
+<td><strong>~41–54</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Calories are calculated from the macros at 4 kcal/g for carbs and
+protein and 9 kcal/g for fat.</p>
+<p><strong>How to adjust:</strong></p>
+<ul>
+<li>If your weight drops by more than about 0.5 kg/week without trying,
+or training quality falls, move up the ranges, carbs first.</li>
+<li>If you're gaining unwanted weight, trim fat and lighter-day carbs
+first. Keep protein and hard-day carbs.</li>
+<li>Don't diet aggressively after week 10 or during the taper.</li>
+<li>Spread protein over 3–5 meals of about 0.3–0.4 g/kg each.</li>
+<li>After hard sessions, eat about 1–1.2 g/kg carbs plus 0.3 g/kg
+protein within about 1–2 h.</li>
+</ul>
+<h3 id="worked-example-at-an-assumed-75-kg">Worked example at an assumed
+75 kg</h3>
+<p><strong>75 kg is an assumption <span class="tag a" title="Assumption">A</span> <span class="tag c" title="Confirm this number">C</span>.</strong> Replace it with your
+weight.</p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Day type</th>
+<th>Carbs (g)</th>
+<th>Protein (g)</th>
+<th>Fat (g)</th>
+<th>Calories (kcal)</th>
+<th>Mid-range example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Run + hard days</td>
+<td>450–600</td>
+<td>120–150</td>
+<td>60–90</td>
+<td>~2,820–3,810</td>
+<td>525 g C / 135 g P / 75 g F ≈ <strong>3,315 kcal</strong></td>
+</tr>
+<tr class="even">
+<td>Lighter days</td>
+<td>300–450</td>
+<td>120–150</td>
+<td>60–90</td>
+<td>~2,220–3,210</td>
+<td>375 g C / 135 g P / 75 g F ≈ <strong>2,715 kcal</strong></td>
+</tr>
+<tr class="odd">
+<td>Rest day</td>
+<td>225–375</td>
+<td>120–150</td>
+<td>60–90</td>
+<td>~1,920–2,910</td>
+<td>300 g C / 135 g P / 75 g F ≈ <strong>2,415 kcal</strong></td>
+</tr>
+<tr class="even">
+<td>Carb-load days</td>
+<td>600–750</td>
+<td>90–120</td>
+<td>38–60</td>
+<td>~3,100–4,020</td>
+<td>675 g C / 105 g P / 45 g F ≈ <strong>3,525 kcal</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>At other body weights (mid-range hard day):</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Body weight</th>
+<th>Carbs</th>
+<th>Protein</th>
+<th>Fat</th>
+<th>Calories</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>65 kg</td>
+<td>455 g</td>
+<td>117 g</td>
+<td>65 g</td>
+<td>~2,870 kcal</td>
+</tr>
+<tr class="even">
+<td>85 kg</td>
+<td>595 g</td>
+<td>153 g</td>
+<td>85 g</td>
+<td>~3,760 kcal</td>
+</tr>
+</tbody>
+</table></div>
+<h3
+id="race-week-carbohydrate-plan-75-kg-example-in-brackets-c">Race-week
+carbohydrate plan (75 kg example in brackets) <span class="tag c" title="Confirm this number">C</span></h3>
+<div class="scroll"><table>
+<thead>
+<tr class="header">
+<th>Day</th>
+<th>Carbs</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mon–Wed, Mar 29 – Mar 31</td>
+<td>5–7 g/kg (375–525 g)</td>
+<td>Normal eating. Training volume is low, so don't overeat.</td>
+</tr>
+<tr class="even">
+<td>Thu, Apr 1</td>
+<td>6–7 g/kg (450–525 g)</td>
+<td>Start cutting back on high-fibre foods.</td>
+</tr>
+<tr class="odd">
+<td><strong>Fri, Apr 2</strong></td>
+<td><strong>8–10 g/kg (600–750 g)</strong></td>
+<td>Carb load, day 1. Low fibre, lower fat. Spread over 5–6 meals and
+snacks: rice, pasta, bagels, potatoes without skins, juice, sports
+drink, white bread with jam.</td>
+</tr>
+<tr class="even">
+<td><strong>Sat, Apr 3</strong></td>
+<td><strong>8–10 g/kg (600–750 g)</strong></td>
+<td>Carb load, day 2. Main meal at <strong>lunch</strong>, an earlier
+and lighter familiar dinner, nothing new. Gaining 1–2 kg from stored
+glycogen and water is normal.</td>
+</tr>
+<tr class="odd">
+<td><strong>Sun, Apr 4, race morning</strong></td>
+<td><strong>1–2 g/kg (75–150 g) about 2.5–3 h before the
+start</strong></td>
+<td>For example a bagel with jam and honey, a banana and 500 mL sports
+drink. 5–7 mL/kg fluid (about 400–500 mL) 2–4 h before. A gel (20–25 g)
+about 15 min before the start.</td>
+</tr>
+<tr class="even">
+<td>During the race</td>
+<td>60–90 g/h</td>
+<td>As rehearsed. Gel before km 17 for the hills (see Section 2).</td>
+</tr>
+<tr class="odd">
+<td>After the race</td>
+<td>~1–1.2 g/kg carbs + 0.3 g/kg protein within 1–2 h</td>
+<td>Then eat normally.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="6-send-these-back-to-personalize-the-plan">6. Send these back to
+personalize the plan</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" /><strong>Current weekly running
+volume</strong> (average of the last 4 weeks) and number of runs per
+week</label></li>
+<li><label><input type="checkbox" /><strong>Longest run in the last 4–6
+weeks</strong> (distance and time)</label></li>
+<li><label><input type="checkbox" /><strong>A recent race or time
+trial</strong> (5K, 10K or half marathon; date, time and course type),
+or your week 1 5K time trial</label></li>
+<li><label><input type="checkbox" /><strong>Heart-rate data:</strong>
+LTHR from a 30-min time trial, or the highest HR you've seen in a hard
+race or sprint, and your resting HR. Also whether you use a chest strap
+or a wrist sensor</label></li>
+<li><label><input type="checkbox" /><strong>Goal for the race:</strong>
+finish strong, a time goal, or a previous Around the Bay time to
+beat</label></li>
+<li><label><input type="checkbox" /><strong>Body weight</strong> (for
+macros) and any nutrition goal (maintain, lose or gain)</label></li>
+<li><label><input type="checkbox" /><strong>Injury history,</strong>
+especially shins, Achilles, plantar fascia, knees, ankles or any stress
+fracture</label></li>
+<li><label><input type="checkbox" /><strong>Strength and CrossFit
+background,</strong> plus whether your box has strength-only classes or
+open gym</label></li>
+<li><label><input type="checkbox" /><strong>Basketball details:</strong>
+game length, competitive or casual, full or half court</label></li>
+<li><label><input type="checkbox" /><strong>Constraints:</strong> best
+training times, treadmill access, nearby hills, and holiday or travel
+dates between now and April 4</label></li>
+<li><label><input type="checkbox" /><strong>Fuelling so far:</strong>
+gels or drinks you've used and any stomach problems</label></li>
+</ul>
+<hr />
+<p><em>Sources for course details: <a
+href="https://bayrace.com/details/course/">Around the Bay: Course and
+Maps</a>, <a
+href="https://bayrace.com/faq/what-is-the-30k-course-like/">Around the
+Bay FAQ: What is the 30K course like?</a>, <a
+href="https://runningmagazine.ca/?p=41527">Canadian Running: How to run
+Hamilton's Around the Bay 30K</a>. Check the 2027 course map and GPX on
+bayrace.com when they are published.</em></p>
+
+ </article>
+</main>
+
+<footer class="band foot">
+ <div class="doc">Not medical or dietary advice. No coach named here has reviewed or endorsed this plan. Course details should be checked against the official 2027 map and GPX on bayrace.com.</div>
+</footer>
+
+<script>
+{
+const W8=[
+ [1,"Nov 30","Base",28,12],[2,"Dec 7","Base",31,13],[3,"Dec 14","Base",34,15],[4,"Dec 21","Base",25,11,1],[5,"Dec 28","Base",36,16],
+ [6,"Jan 4","Build",39,18],[7,"Jan 11","Build",42,20],[8,"Jan 18","Build",32,14,1],[9,"Jan 25","Build",45,22],[10,"Feb 1","Build",47,23],
+ [11,"Feb 8","Race-specific",49,24],[12,"Feb 15","Race-specific",37,16,1],[13,"Feb 22","Race-specific",51,26],[14,"Mar 1","Race-specific",53,28],[15,"Mar 8","Race-specific",54,29],[16,"Mar 15","Race-specific",46,22],
+ [17,"Mar 22","Taper",37,16],[18,"Mar 29","Taper",30,30,0,1]
+];
+const box=document.getElementById("chart");
+const draw=()=>{
+ const W=box.clientWidth,H=box.clientHeight,narrow=W<560;
+ const m={l:30,r:6,t:34,b:narrow?40:44},iw=W-m.l-m.r,ih=H-m.t-m.b,max=60;
+ const bw=iw/W8.length,gap=Math.max(3,bw*.24),x=i=>m.l+i*bw+gap/2,y=v=>m.t+ih-(v/max)*ih,w=bw-gap;
+ let s='<defs><pattern id="hat" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="5" fill="rgba(255,255,255,.6)"/></pattern></defs>';
+ [0,20,40,60].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,${v?.16:.5})"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" opacity=".8">${v}</text>`});
+ s+=`<text x="${m.l-8}" y="${m.t-16}" text-anchor="end" opacity=".8">km</text>`;
+ const phases=[];W8.forEach((d,i)=>{const p=phases[phases.length-1];if(p&&p.n===d[2])p.e=i;else phases.push({n:d[2],s:i,e:i})});
+ phases.forEach(p=>{const a=m.l+p.s*bw+2,b=m.l+(p.e+1)*bw-2,lab=narrow&&p.n==="Race-specific"?"Specific":p.n;s+=`<line x1="${a}" x2="${b}" y1="${m.t-10}" y2="${m.t-10}" stroke="#fff" stroke-width="2"/><text x="${a}" y="${m.t-16}" font-weight="700">${p.s===17&&narrow?"":lab}</text>`});
+ W8.forEach((d,i)=>{
+  const [n,dt,,v,lr,rec,race]=d,X=x(i);
+  if(race){s+=`<rect x="${X}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" fill="var(--red)" rx="2"/>`;}
+  else{
+   s+=`<rect x="${X}" y="${y(v)}" width="${w}" height="${y(0)-y(v)}" fill="${rec?"url(#hat)":"rgba(255,255,255,.38)"}" rx="2"/>`;
+   s+=`<rect x="${X}" y="${y(lr)}" width="${w}" height="${y(0)-y(lr)}" fill="#fff" opacity="${rec?.75:1}" rx="2"/>`;
+  }
+  if(!narrow||n===15||race)s+=`<text x="${X+w/2}" y="${y(v)-6}" text-anchor="middle" font-weight="700">${race?"Race":v}</text>`;
+  if(!narrow||n%2===1||n===18)s+=`<text x="${X+w/2}" y="${H-m.b+17}" text-anchor="middle" font-weight="600">${n}</text>`;
+  if(!narrow&&(n%3===1))s+=`<text x="${X+w/2}" y="${H-m.b+34}" text-anchor="middle" opacity=".75">${dt}</text>`;
+ });
+ if(narrow)s+=`<text x="${m.l}" y="${H-4}" opacity=".75">Week number · week 1 starts Nov 30</text>`;
+ box.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${s}</svg>`;
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+
+document.querySelectorAll(".doc table").forEach(t=>{
+ const heads=[...t.querySelectorAll("thead th")].map(th=>{const c=th.cloneNode(true);c.querySelectorAll(".tag").forEach(e=>e.remove());return c.textContent.trim()+(th.querySelector(".tag.c")?" (confirm)":"")});
+ const wordy=[...t.querySelectorAll("td")].some(td=>td.textContent.length>34);
+ if(wordy&&heads.length>2){t.classList.add("stack");t.querySelectorAll("tbody tr").forEach(tr=>[...tr.children].forEach((td,i)=>{td.setAttribute("data-l",heads[i]||"");const w=document.createElement("span");while(td.firstChild)w.appendChild(td.firstChild);td.appendChild(w)}))}
+});
+}
+</script>

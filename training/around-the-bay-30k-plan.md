@@ -1,7 +1,7 @@
 # Around the Bay 30K: Hybrid Training Plan
 
-**Goal race:** Around the Bay 30K, Hamilton, Ontario, **Sunday, April 4, 2027**
-**Plan start:** Monday, November 30, 2026
+**Goal race:** Around the Bay 30K, Hamilton, Ontario, **Sunday, April 4, 2027**  
+**Plan start:** Monday, November 30, 2026  
 **Length:** **18 weeks.** Week 1 starts Mon Nov 30 and week 18 (race week) starts Mon Mar 29. That is 126 days counting today and race day.
 
 ---
