@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Family trivia night</title>
+<meta name="claude:search" content="A trivia board game for a family sharing one screen, in the style of a TV quiz show. Players pick from 50 questions in Science, Sports, Music, Pop Culture and Geography, worth 100 to 1000 points, and can ask for multiple choice at half points. Seventies rainbow stripes curve down into the five columns of the board.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trivia">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b1022">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Cpath fill='%230f767b' d='M0 0h10v50H0z'/%3E%3Cpath fill='%23c43c1c' d='M10 0h10v50H10z'/%3E%3Cpath fill='%23b3245c' d='M20 0h10v50H20z'/%3E%3Cpath fill='%23f4b426' d='M30 0h10v50H30z'/%3E%3Cpath fill='%232b59ab' d='M40 0h10v50H40z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#2b1022;--panel:#431c37;--line:#75506a;--ink:#fff4ea;--soft:#dcbfd0;--sun:#f4b426;--dark:#2b1022;
+--show:"Shrikhand","Cooper Black",Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+--gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 var(--body);overflow-x:clip;padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1,h2,p{margin:0}
+main{max-width:920px;margin:auto}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:18px var(--gr) 12px var(--gl)}
+h1{font:400 clamp(32px,5.5vw,50px)/1.05 var(--show)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:48px;padding:8px 18px;border-radius:14px;font-weight:700;background:var(--ink);color:var(--dark)}
+.btn.ghost{background:none;color:inherit;border:2px solid currentColor}
+.btn:disabled{opacity:.45;cursor:default}
+#scores{display:flex;flex-wrap:wrap;gap:8px;padding:0 var(--gr) 0 var(--gl);margin:0;list-style:none}
+#scores li{flex:1 1 130px;max-width:300px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 14px;border-radius:14px;background:var(--panel)}
+#scores .on{background:var(--sun);color:var(--dark)}
+#scores span,.rank span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+#scores b{font:400 23px/1.2 var(--show)}
+#turn{padding:10px var(--gr) 0 var(--gl);color:var(--soft)}
+.arc{position:relative;height:clamp(76px,15vw,140px);margin-top:4px}
+.arc svg{display:block;width:100%;height:100%}
+.arc::after{content:"";position:absolute;left:calc(100% - 1px);top:0;width:100vw;height:100%;background:linear-gradient(#0f767b 16%,#c43c1c 0 32%,#b3245c 0 48%,#f4b426 0 64%,#2b59ab 0)}
+#board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:-1px}
+.col{background:var(--c);color:var(--on);padding-bottom:6px}
+.col h2{font:700 clamp(13px,2.4vw,19px)/1.1 var(--body);text-align:center;padding:4px 0 10px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px}
+.col svg{width:clamp(24px,4vw,34px);aspect-ratio:1;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile{display:block;width:100%;height:clamp(46px,6.4vh,62px);padding:0 2px;border-top:2px solid #2b102240;font:400 clamp(20px,3.6vw,30px)/1 var(--show)}
+.tile:hover{background:#ffffff2e}
+.tile:focus-visible{outline-offset:-4px;outline-color:currentColor}
+.tile.used{background:#2b1022d9;color:var(--soft);font:600 13px/1.2 var(--body);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+footer{padding:18px var(--gr) 0 var(--gl);color:var(--soft);font-size:16px;max-width:70ch}
+dialog{border:0;color:var(--ink);padding:0}
+dialog::backdrop{background:#1a0814cc}
+#q{width:100%;height:100%;max-width:none;max-height:none;background:var(--c);color:var(--on)}
+.stage{min-height:100%;max-width:820px;margin:auto;display:flex;flex-direction:column;gap:22px;padding:calc(env(safe-area-inset-top,0px) + 16px) var(--gr) calc(env(safe-area-inset-bottom,0px) + 28px) var(--gl)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.pts{font:400 clamp(56px,12vw,104px)/1 var(--show);margin-top:auto}
+.ask{font-size:clamp(25px,4.6vw,40px);line-height:1.2;font-weight:700;text-wrap:balance}
+.stage>:last-child{margin-bottom:auto}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.opts button{min-height:58px;padding:10px 18px;border-radius:14px;background:var(--ink);color:var(--dark);font-weight:700;font-size:19px;text-align:left}
+.opts button:disabled{background:none;color:inherit;border:2px solid currentColor;text-decoration:line-through;cursor:default}
+.ans{background:var(--ink);color:var(--dark);border-radius:16px;padding:18px 20px}
+.ans strong{display:block;font:400 clamp(30px,5.4vw,46px)/1.1 var(--show);margin:2px 0 8px;overflow-wrap:break-word}
+.who{font-size:20px;font-weight:700;margin-bottom:10px}
+.who+.row .btn{flex:1 1 140px;overflow-wrap:anywhere}
+.box{width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);border-radius:16px;background:var(--panel)}
+.box>div{padding:22px;display:grid;gap:14px}
+.box h2{font:400 34px/1.1 var(--show);overflow-wrap:anywhere}
+.p{display:flex;gap:8px}
+.p input{flex:1;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.rank{display:grid;gap:12px}
+.rank div{display:flex;justify-content:space-between;gap:12px}
+.rank b{font:400 22px/1.2 var(--show)}
+.rank i{display:block;height:12px;border-radius:6px;background:var(--sun);margin-top:4px;min-width:6px}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(12px)}}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Family trivia night</h1><div class="row"><button class="btn ghost" id="undo">Undo</button><button class="btn ghost" id="edit">Players</button><button class="btn" id="finish">Finish</button></div></header>
+<ul id="scores" aria-label="Scores"></ul>
+<p id="turn" role="status"></p>
+<div class="arc" aria-hidden="true"><svg viewBox="0 0 500 100" preserveAspectRatio="none"><path fill="#0f767b" d="M500 0H150Q0 0 0 100H500z"/><path fill="#c43c1c" d="M500 16H230Q100 16 100 100H500z"/><path fill="#b3245c" d="M500 32H310Q200 32 200 100H500z"/><path fill="#f4b426" d="M500 48H385Q300 48 300 100H500z"/><path fill="#2b59ab" d="M500 64H460Q400 64 400 100H500z"/></svg></div>
+<section id="board" aria-label="Question board"></section>
+<footer>Questions get harder as the points go up. Answer from memory for full points, or ask for four choices and play for half. Tap a finished square to see its answer again or change who scored.</footer>
+</main>
+<dialog id="q" aria-labelledby="ask"><div class="stage"></div></dialog>
+<dialog id="players" class="box" aria-labelledby="ph"><div>
+<h2 id="ph">Who's playing?</h2><p>Up to eight players or teams, in turn order.</p>
+<div id="list" style="display:grid;gap:8px"></div>
+<div class="row"><button class="btn ghost" id="add">Add a player</button><button class="btn" id="ok">Done</button></div></div></dialog>
+<dialog id="end" class="box" aria-labelledby="eh"><div></div></dialog>
+<script>
+{
+/* ---------- questions: [question, answer, three wrong choices, fact], easiest first ---------- */
+const TOPICS=[
+{name:'Science',c:'#0f767b',on:'#fff',icon:'<path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9"/>',q:[
+['How many hearts does an octopus have?','Three',['One','Two','Eight'],'Two pump blood through the gills and one serves the rest of the body.'],
+['Which gas makes up most of the air we breathe?','Nitrogen',['Oxygen','Carbon dioxide','Hydrogen'],'Air is about 78% nitrogen and only about 21% oxygen.'],
+['In which part of your body would you find your smallest bone?','The ear',['The hand','The foot','The nose'],'It is the stapes, or stirrup, and it is only about 3 mm long.'],
+['Which planet takes longer to spin around once than it takes to orbit the Sun?','Venus',['Mercury','Mars','Neptune'],'One spin takes about 243 Earth days, while its year lasts about 225.'],
+['What is the hardest substance in the human body?','Tooth enamel',['Bone','Fingernail','Cartilage'],'Enamel is mostly mineral, and the body cannot grow it back once it is gone.'],
+['Who is the only person to win Nobel Prizes in two different sciences?','Marie Curie',['Albert Einstein','Linus Pauling','Rosalind Franklin'],'She won for physics in 1903 and chemistry in 1911. Pauling also won two, but one was the Peace Prize.'],
+['Which tree-dwelling animal has fingerprints so like ours that they are hard to tell apart?','Koala',['Sloth','Raccoon','Red panda'],'Koalas and humans evolved fingerprints separately.'],
+['Which element has the chemical symbol K?','Potassium',['Krypton','Calcium','Phosphorus'],'The K comes from kalium, its Latin name.'],
+['To the nearest minute, about how long does sunlight take to reach Earth?','8 minutes',['1 minute','24 minutes','60 minutes'],'It takes about 8 minutes and 20 seconds to cross some 93 million miles.'],
+['To the nearest degree, what is absolute zero in Celsius?','−273 °C',['−100 °C','−196 °C','−459 °C'],'Precisely, it is −273.15 °C. The −459 figure is the Fahrenheit version.']]},
+{name:'Sports',c:'#c43c1c',on:'#fff',icon:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.500 5.700c4 3.500 4 9 0 12.600M18.500 5.700c-4 3.500-4 9 0 12.600"/>',q:[
+['What is a perfect score in ten-pin bowling?','300',['100','200','500'],'It takes 12 strikes in a row.'],
+['In golf, what do you call finishing a hole one stroke under par?','A birdie',['A bogey','An eagle','An ace'],'Two under par is an eagle, and one over is a bogey.'],
+['Which trophy goes to the champions of the National Hockey League?','The Stanley Cup',['The Lombardi Trophy','The Ryder Cup','The Heisman Trophy'],'Each player on the winning team traditionally gets a day with it.'],
+['Which country was the first to win five men’s soccer World Cups?','Brazil',['Germany','Italy','Argentina'],'The fifth came in 2002, after wins in 1958, 1962, 1970 and 1994.'],
+['Which heavyweight boxing champion was born Cassius Clay?','Muhammad Ali',['Joe Frazier','George Foreman','Sonny Liston'],'He also won Olympic gold in Rome in 1960, aged 18.'],
+['Which sport has a “house”, a “hammer” and a lot of sweeping?','Curling',['Shot put','Croquet','Lawn bowls'],'The house is the target, and the hammer is the last stone of an end.'],
+['In which athletics event would you see a “Fosbury flop”?','High jump',['Long jump','Pole vault','Hurdles'],'Dick Fosbury went over backwards to win gold in 1968, and nearly everyone copied him.'],
+['Which jersey number did every Major League Baseball team retire in honor of Jackie Robinson?','42',['3','23','44'],'It was retired across the league in 1997, 50 years after his debut.'],
+['Which gymnast scored the first perfect 10 at an Olympic Games, in 1976?','Nadia Comăneci',['Olga Korbut','Mary Lou Retton','Simone Biles'],'The scoreboard could not show a 10, so it read 1.00.'],
+['Which martial art has a name that means “the gentle way”?','Judo',['Karate','Taekwondo','Aikido'],'Kanō Jigorō founded it in Japan in 1882.']]},
+{name:'Music',c:'#b3245c',on:'#fff',icon:'<path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.700"/><circle cx="17.500" cy="16" r="2.700"/>',q:[
+['Which 1982 Michael Jackson album is the best-selling album of all time?','Thriller',['Bad','Off the Wall','Dangerous'],'Seven of its nine songs reached the US top ten.'],
+['Which 1975 Queen song mentions both Scaramouche and Galileo?','Bohemian Rhapsody',['We Are the Champions','Killer Queen','Somebody to Love'],'It returned to the charts in 1992 after the headbanging scene in Wayne’s World.'],
+['Which Swedish group won the 1974 Eurovision Song Contest with “Waterloo”?','ABBA',['Roxette','Ace of Base','Europe'],'The name is made from the first letters of Agnetha, Björn, Benny and Anni-Frid.'],
+['Which duo’s 2003 hit told everyone to shake it like a Polaroid picture?','OutKast',['Daft Punk','The White Stripes','The Neptunes'],'The song is “Hey Ya!” Polaroid warned that shaking could actually damage a picture.'],
+['Whose 1967 version of “Respect” reached number one?','Aretha Franklin',['Diana Ross','Tina Turner','Etta James'],'Otis Redding wrote it and released it first, in 1965.'],
+['Who released the 1995 album Jagged Little Pill?','Alanis Morissette',['Sheryl Crow','Shania Twain','Fiona Apple'],'It won Album of the Year at the Grammys when she was 21.'],
+['What was the first music video ever played on MTV, in August 1981?','Video Killed the Radio Star',['Take On Me','Money for Nothing','Billie Jean'],'It was by the Buggles.'],
+['Which 1977 Fleetwood Mac album was made while the band’s couples were breaking up?','Rumours',['Tusk','Mirage','Tango in the Night'],'It includes “Dreams”, “Go Your Own Way” and “Don’t Stop”.'],
+['Which Sugarhill Gang song was the first rap single to reach the US top 40?','Rapper’s Delight',['The Message','The Breaks','Planet Rock'],'It was released in 1979, and the full version runs over 14 minutes.'],
+['Which trumpeter led the 1959 jazz album Kind of Blue?','Miles Davis',['Louis Armstrong','Dizzy Gillespie','Chet Baker'],'It was recorded in just two days, with John Coltrane on saxophone.']]},
+{name:'Pop Culture',c:'#f4b426',on:'#2b1022',icon:'<rect x="3" y="8" width="18" height="12" rx="2.500"/><path d="M8 3l4 5 4-5M17.500 12v.01M17.500 15.500v.01M6 11h8v6H6z"/>',q:[
+['In Toy Story (1995), whose name is written on the bottom of Woody’s boot?','Andy',['Sid','Buzz','Molly'],'Buzz gets Andy’s name on his foot too.'],
+['In Harry Potter, which platform does the Hogwarts Express leave from?','Platform 9¾',['Platform 7½','Platform 10¼','Platform 13'],'King’s Cross station in London now has a sign and half a luggage cart in the wall.'],
+['What is the name of the coffee shop in Friends?','Central Perk',['Café Nervosa','Monk’s Café','The Max'],'Café Nervosa is from Frasier, Monk’s is from Seinfeld and The Max is from Saved by the Bell.'],
+['In Back to the Future, how many miles per hour must the DeLorean reach to travel through time?','88',['55','77','100'],'It also needs 1.21 gigawatts of power.'],
+['Which video game hero first appeared in Donkey Kong in 1981, under the name Jumpman?','Mario',['Luigi','Pac-Man','Mega Man'],'He was named after Mario Segale, the landlord of Nintendo’s American warehouse.'],
+['Which egg-shaped digital pet from Japan became a worldwide craze in 1997?','Tamagotchi',['Furby','Digimon','Neopets'],'The name blends the Japanese word for egg with the English word “watch”.'],
+['In which American city is the sitcom Cheers set?','Boston',['Chicago','New York','Philadelphia'],'Its spin-off Frasier moved across the country to Seattle.'],
+['Which TV show’s final episode drew more than 100 million American viewers in 1983?','M*A*S*H',['Happy Days','Dallas','All in the Family'],'The show ran for 11 seasons, far longer than the Korean War it was set in.'],
+['What is Barbie’s last name?','Roberts',['Carson','Handler','Mattel'],'In full, she is Barbara Millicent Roberts. Ruth Handler created her, and Ken’s last name is Carson.'],
+['In the 1980 Dallas mystery that gripped the world, who shot J.R.?','Kristin Shepard',['Sue Ellen Ewing','Cliff Barnes','Bobby Ewing'],'She was J.R.’s sister-in-law. Viewers waited eight months to find out.']]},
+{name:'Geography',c:'#2b59ab',on:'#fff',icon:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>',q:[
+['What is the smallest country in the world?','Vatican City',['Monaco','San Marino','Liechtenstein'],'It covers about 0.17 square miles, entirely inside Rome.'],
+['Wild lemurs live on which large African island?','Madagascar',['Zanzibar','Mauritius','Seychelles'],'It is the fourth-largest island in the world.'],
+['What is the capital of Australia?','Canberra',['Sydney','Melbourne','Perth'],'It was built as a compromise between rivals Sydney and Melbourne.'],
+['Which river flows through the middle of Paris?','The Seine',['The Rhône','The Loire','The Thames'],'The Loire is longer, but it passes well south of the city.'],
+['What is the only US state with a one-syllable name?','Maine',['Texas','Utah','Georgia'],'It is also the only state that borders just one other: New Hampshire.'],
+['Which country has the longest coastline in the world?','Canada',['Australia','Russia','Indonesia'],'It runs for roughly 125,000 miles, counting its many thousands of islands.'],
+['Which major city is split between Europe and Asia by the Bosphorus?','Istanbul',['Athens','Cairo','Baku'],'It was once called Byzantium, and then Constantinople.'],
+['What is the deepest lake in the world?','Lake Baikal',['Lake Superior','Lake Tanganyika','Loch Ness'],'This Siberian lake is over a mile deep and holds about a fifth of the world’s unfrozen fresh surface water.'],
+['Which two countries in South America have no coastline?','Bolivia and Paraguay',['Paraguay and Uruguay','Bolivia and Ecuador','Peru and Paraguay'],'Bolivia lost its coast to Chile in a war in the 1880s, but still has a navy.'],
+['Ouagadougou is the capital of which African country?','Burkina Faso',['Mali','Chad','Senegal'],'It is said “wah-guh-DOO-goo”. The country was called Upper Volta until 1984.']]}
+];
+
+/* ---------- state: scores are always added up from S.done, so undo and corrections stay right ---------- */
+const $=s=>document.querySelector(s),KEY='trivia.game';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const fresh=()=>({players:[{id:1,n:'Team 1'},{id:2,n:'Team 2'}],done:[],open:null});
+let S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rec=k=>S.done.find(d=>d.k===k);
+const score=p=>S.done.reduce((t,d)=>t+(d.w===p.id?d.pts:0),0);
+const total=TOPICS.reduce((n,t)=>n+t.q.length,0);
+const shuffle=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const topicColors=t=>`--c:${t.c};--on:${t.on}`;
+
+function draw(){
+  const turn=S.players[S.done.length%S.players.length],left=total-S.done.length;
+  $('#scores').innerHTML=S.players.map(p=>`<li class="${left&&p===turn?'on':''}"><span>${esc(p.n)}</span><b>${score(p)}</b></li>`).join('');
+  $('#turn').textContent=left?`Next to pick: ${turn.n}. ${left} ${left===1?'question':'questions'} left.`:'That’s the whole board!';
+  $('#undo').disabled=!S.done.length;
+  $('#board').innerHTML=TOPICS.map((t,i)=>`<div class="col" style="${topicColors(t)}"><h2><svg viewBox="0 0 24 24" aria-hidden="true">${t.icon}</svg>${t.name}</h2>${t.q.map((_,j)=>{
+    const k=i+'-'+j,d=rec(k),v=(j+1)*100,w=d&&(S.players.find(p=>p.id===d.w)?.n||'No one');
+    return `<button class="tile${d?' used':''}" data-k="${k}" aria-label="${t.name}, ${v} points${d?', played, '+esc(w)+' scored':''}">${d?esc(w):v}</button>`}).join('')}</div>`).join('');
+  save();
+}
+
+/* ---------- one question; S.open = {k, choices, wrong, shown, opts} ---------- */
+function drawQ(){
+  const o=S.open,[i,j]=o.k.split('-').map(Number),t=TOPICS[i],[ask,a,bad,fact]=t.q[j],d=rec(o.k);
+  const pts=(j+1)*100/(o.choices?2:1);
+  const opts=o.opts??=shuffle([a,...bad]);
+  $('#q').style.cssText=topicColors(t);
+  $('#q .stage').innerHTML=`<div class="top"><span>${t.name}</span><button class="btn ghost" data-act="back">Back to board</button></div>
+  <div class="pts">${pts}</div><h2 class="ask" id="ask" tabindex="-1">${ask}</h2>`+(o.shown?
+  `<div class="ans" role="status">The answer is<strong>${a}</strong>${fact}</div>
+  <div><p class="who">${d?'Change who scored':'Who got it?'}</p><div class="row">${S.players.map(p=>`<button class="btn" data-win="${p.id}">${esc(p.n)}</button>`).join('')}<button class="btn ghost" data-win="0">No one</button></div></div>`:
+  (o.choices?`<div class="opts">${opts.map(x=>`<button data-pick="${esc(x)}"${o.wrong.includes(x)?' disabled':''}>${x}</button>`).join('')}</div>`:'')+
+  `<div class="row">${o.choices?'':`<button class="btn" data-act="choices">Show four choices for ${pts/2}</button>`}<button class="btn ghost" data-act="show">Show the answer</button></div>`);
+  if(!$('#q').open)$('#q').showModal();
+  $('#ask').focus({preventScroll:true});
+  save();
+}
+$('#board').onclick=e=>{
+  const k=e.target.closest('[data-k]')?.dataset.k;if(!k)return;
+  const d=rec(k);S.open={k,choices:!!d?.half,wrong:[],shown:!!d};drawQ();$('#q').scrollTop=0;
+};
+$('#q').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const o=S.open,{act,pick,win}=b.dataset;
+  if(act==='back')return $('#q').close();
+  if(act==='choices')o.choices=true;
+  if(act==='show')o.shown=true;
+  if(pick){const [i,j]=o.k.split('-');pick===TOPICS[i].q[j][1]?o.shown=true:o.wrong.push(pick)}
+  if(win){
+    const r={k:o.k,w:+win,half:o.choices,pts:(+o.k.split('-')[1]+1)*100/(o.choices?2:1)},was=rec(o.k);
+    if(was)Object.assign(was,r);else S.done.push(r);
+    $('#q').close();
+    if(!was&&S.done.length===total)results();
+    return;
+  }
+  drawQ();
+};
+$('#q').onclose=()=>{const k=S.open?.k;S.open=null;draw();if(!$('#end').open)$(`[data-k="${k}"]`)?.focus({preventScroll:true})};
+$('#undo').onclick=()=>{S.done.pop();draw()};
+
+/* ---------- players ---------- */
+function drawP(){
+  $('#list').innerHTML=S.players.map((p,i)=>`<div class="p"><input id="p${p.id}" data-id="${p.id}" value="${esc(p.n)}" maxlength="20" aria-label="Player ${i+1} name" autocomplete="off"><button class="btn ghost" data-rm="${p.id}" aria-label="Remove ${esc(p.n)}"${S.players.length<2?' disabled':''}>Remove</button></div>`).join('');
+  $('#add').disabled=S.players.length>7;draw();
+}
+$('#edit').onclick=()=>{drawP();$('#players').showModal()};
+$('#list').oninput=e=>{const i=S.players.findIndex(p=>p.id===+e.target.dataset.id);S.players[i].n=e.target.value.trim()||'Team '+(i+1);draw()};
+$('#list').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input'))$('#players').close()};
+$('#list').onclick=e=>{const id=+e.target.dataset.rm;if(id){S.players=S.players.filter(p=>p.id!==id);drawP()}};
+$('#add').onclick=()=>{const id=Math.max(...S.players.map(p=>p.id),...S.done.map(d=>d.w))+1;S.players.push({id,n:'Team '+(S.players.length+1)});drawP();$('#p'+id).select()};
+$('#ok').onclick=()=>$('#players').close();
+
+/* ---------- results ---------- */
+function results(){
+  const r=S.players.map(p=>({n:p.n,s:score(p)})).sort((a,b)=>b.s-a.s),top=r[0].s,win=r.filter(p=>p.s===top),left=total-S.done.length;
+  $('#end>div').innerHTML=`<h2 id="eh">${!top?'No points yet':win.length>1?'It’s a tie!':(left?'In the lead: ':'Winner: ')+esc(win[0].n)}</h2>
+  <div class="rank">${r.map(p=>`<section><div><span>${esc(p.n)}</span><b>${p.s}</b></div><i style="width:${top?p.s/top*100:0}%"></i></section>`).join('')}</div>
+  <p>${left?`${left} questions are still on the board. A new game clears the scores and keeps the players.`:'A new game clears the scores and keeps the players.'}</p>
+  <div class="row"><button class="btn" data-e="stay">${left?'Keep playing':'See the board'}</button><button class="btn ghost" data-e="new">Start a new game</button></div>`;
+  $('#end').showModal();
+}
+$('#finish').onclick=results;
+$('#end').onclick=e=>{const a=e.target.dataset.e;if(a==='new'){S.done=[];draw()}if(a)$('#end').close()};
+
+const start=d=>{
+  let s=d?.players?d:null;
+  try{s=s||JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(s?.players?.length&&Array.isArray(s.done))S=s;
+  draw();if(S.open)drawQ();
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
