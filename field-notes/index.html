@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
  --bg:light-dark(#fdfdfd,#111);--page:light-dark(#fff,#181818);--ink:light-dark(#0f0f0f,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);
@@ -21,8 +21,9 @@ button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px 80px}
 header{padding:80px 0 44px}
-h1{font-size:36px;line-height:1.15;font-weight:500;letter-spacing:-.022em;margin:0}
-.sub{margin:4px 0 0;color:var(--mute);font-size:26px;line-height:1.25;font-weight:500;letter-spacing:-.016em;max-width:23em;text-wrap:balance}
+@font-face{font-family:"Futura Title";font-weight:700;src:local("Futura-Bold"),local("Futura Bold"),local("FuturaPT-Bold"),local("Futura PT Bold"),local("FuturaBT-Bold"),local("Futura Std Bold")}
+h1{font:700 34px/1.25 "Futura Title",Jost,"Century Gothic",sans-serif;letter-spacing:.11em;text-transform:uppercase;margin:0}
+.sub{margin:8px 0 0;color:var(--mute);font-size:26px;line-height:1.25;font-weight:500;letter-spacing:-.016em;max-width:23em;text-wrap:balance}
 .bar{display:flex;flex-wrap:wrap;gap:8px}
 .bar input[type=search],.bar select{height:44px;border-radius:9px;border:1px solid var(--line);background:var(--page);box-shadow:0 1px 2px #0000000a;font-size:16px;color:var(--ink)}
 .bar input[type=search]{flex:1 1 100%;min-width:0;padding:0 14px}
@@ -84,7 +85,7 @@ details.miss{margin-top:64px;border-top:1px solid var(--line);border-bottom:1px 
 .empty{padding:50px 10px;text-align:center;font-size:18px}
 footer{margin-top:36px;color:var(--mute);font-size:15px;max-width:72ch}
 footer p{margin:0 0 10px}
-@media(max-width:620px){.wrap{padding:0 16px 56px}header{padding:44px 0 30px}h1{font-size:30px}.sub{font-size:21px}.seg{flex:1 1 100%}.seg label{flex:1}.bar label.f{flex:1 1 40%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.line{flex-direction:column;gap:0}.dh{grid-template-columns:84px minmax(0,1fr) 44px;gap:14px;padding:18px 10px 16px 18px}.dh .cover,.dh .nopic{width:84px;height:116px}.dh h2{font-size:21px}.db{padding:0 18px 18px}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{padding:0 16px 56px}header{padding:44px 0 30px}h1{font-size:27px}.sub{font-size:21px}.seg{flex:1 1 100%}.seg label{flex:1}.bar label.f{flex:1 1 40%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.line{flex-direction:column;gap:0}.dh{grid-template-columns:84px minmax(0,1fr) 44px;gap:14px;padding:18px 10px 16px 18px}.dh .cover,.dh .nopic{width:84px;height:116px}.dh h2{font-size:21px}.db{padding:0 18px 18px}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.card:hover .cover{transform:none}}
 </style>
 </head>
