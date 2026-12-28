@@ -2,118 +2,106 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Field Notes album</title>
+<title>Field Notes compendium</title>
 <meta name="description" content="Every Field Notes notebook edition you can buy new online right now, with prices and shops that ship to Canada or the U.S.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#e9f0f1,#151d22);--page:light-dark(#fbfdfd,#1e282e);--ink:light-dark(#1d3340,#e8f0f2);--mute:light-dark(#506773,#a6b9c1);
---line:light-dark(#cfdcdf,#35444c);--stamp:light-dark(#ffffff,#eef3f3);--tint:light-dark(#dfeaec,#2a373e);--blue:light-dark(#1f5fbf,#8fbcff);--go:light-dark(#1f5fbf,#2f6fd0);
---sh:light-dark(#1d334033,#00000080)}
+ --bg:light-dark(#fdfdfd,#111);--page:light-dark(#fff,#181818);--ink:light-dark(#0f0f0f,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);
+--line:light-dark(#e6e6e6,#2e2e2e);--tile:light-dark(#f4f4f4,#1d1d1d);--tint:light-dark(#f1f1f1,#252525);--btn:light-dark(#232323,#f2f2f2);--btnk:light-dark(#fff,#111)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .4 0 0 0 0 .45 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-h1,h2,h3,.num{font-family:Gabarito,Figtree,sans-serif}
-a{color:var(--blue)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:Inter,system-ui,sans-serif}
+a{color:var(--ink)}
 button,select,input{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px 72px}
-header{padding:44px 0 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:center}
-h1{font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.02;font-weight:800;margin:0;letter-spacing:-.02em;text-wrap:balance}
-.sub{margin:14px 0 0;color:var(--mute);max-width:56ch;font-size:17px}
-.mark{margin:0;color:var(--mute);text-align:right;line-height:1.3}
-.mark b{display:block;font:700 24px/1.2 Gabarito,sans-serif;color:var(--ink)}
-.prog{margin:0 0 22px}
-.prog p{margin:0 0 10px;font-size:18px;font-weight:600}
-.strip{height:6px;border-radius:3px;background:var(--line);overflow:hidden;max-width:420px}
-.strip i{display:block;height:100%;border-radius:3px;background:var(--go)}
-.bar{background:var(--page);border-radius:22px;padding:14px;display:grid;gap:12px;box-shadow:0 1px 0 var(--line)}
-.r1{display:flex;gap:12px;flex-wrap:wrap}
-.r1 input{flex:1 1 240px;min-width:0;height:50px;border-radius:25px;border:1.5px solid var(--line);background:var(--bg);padding:0 20px}
-.seg{display:flex;background:var(--tint);border-radius:25px;padding:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 80px}
+header{padding:80px 0 44px}
+h1{font-size:36px;line-height:1.15;font-weight:500;letter-spacing:-.022em;margin:0}
+.sub{margin:4px 0 0;color:var(--mute);font-size:26px;line-height:1.25;font-weight:500;letter-spacing:-.016em;max-width:23em;text-wrap:balance}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.bar input[type=search],.bar select{height:44px;border-radius:9px;border:1px solid var(--line);background:var(--page);box-shadow:0 1px 2px #0000000a;font-size:16px;color:var(--ink)}
+.bar input[type=search]{flex:1 1 100%;min-width:0;padding:0 14px}
+.bar input::placeholder{color:var(--mute);opacity:1}
+.bar label.f{position:relative;flex:1 1 130px;min-width:0}
+.bar label.f>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bar select{appearance:none;width:100%;padding:0 30px 0 13px;font-size:15px;font-weight:500;cursor:pointer;text-overflow:ellipsis}
+.bar label.f::after{content:"";position:absolute;right:14px;top:17px;width:6px;height:6px;border:solid var(--mute);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.bar select:hover{background:var(--tile)}
+.seg{display:flex;background:var(--tint);border-radius:9px;padding:3px;height:44px}
 .seg label{position:relative;cursor:pointer}
-.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;flex:none;padding:0}
-.seg span{display:flex;align-items:center;height:44px;padding:0 18px;border-radius:22px;font-weight:600;white-space:nowrap}
-.seg input:checked+span{background:var(--go);color:#fff}
-.seg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
-.r2{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.r2 label{font-size:14px;font-weight:600;color:var(--mute);display:grid;gap:4px;min-width:0}
-.r2 select{height:46px;width:100%;min-width:0;border-radius:12px;border:1.5px solid var(--line);background:var(--page);color:var(--ink);padding:0 10px;font-size:16px}
-.res{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:20px 4px 6px;min-height:44px;flex-wrap:wrap}
-.res p{margin:0;font-weight:600}
-.txt{background:none;border:0;color:var(--blue);font-weight:600;min-height:44px;padding:0 8px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:36px 24px;align-items:start}
+.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;height:38px;padding:0 14px;border-radius:7px;font-size:15px;font-weight:500;color:var(--mute);white-space:nowrap}
+.seg input:checked+span{background:var(--page);color:var(--ink);box-shadow:0 1px 3px #0000001f}
+.seg input:focus-visible+span{outline:2px solid var(--ink);outline-offset:1px}
+.res{display:flex;gap:4px 16px;align-items:center;justify-content:space-between;margin:18px 0 14px;min-height:44px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+.res p{margin:0}
+.txt{background:none;border:0;padding:0 0 0 10px;min-height:44px;font-size:15px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 20px;align-items:start}
 h2,h3{margin:0;line-height:1.2;text-wrap:balance}
-.card{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:18px}
-.pic{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:18px;background:color-mix(in oklab,var(--c) 20%,light-dark(#f3f7f7,#212d33))}
-.cover{display:block;width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 5px 8px #0b1a2238);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.card{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;border-radius:12px}
+.pic{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:12px;background:var(--tile)}
+.cover{display:block;width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 1px 1px #0000001f) drop-shadow(0 6px 10px #00000024);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .pic .cover{position:absolute;inset:11%}
 .card:hover .cover{transform:rotate(-3deg) scale(1.05)}
 .nopic{width:46%;height:74%;border-radius:3px 12px 12px 3px;border:6px solid #fff;background:var(--c);color:#fff;display:grid;place-content:center;text-align:center;font-size:14px;padding:6px}
-.pm{position:absolute;left:12px;top:12px;border-radius:14px;padding:4px 11px;font-weight:600;font-size:14px;line-height:1.4;color:#fff;background:#176b4d}
-.pm.drop{background:#1b55a8}
-.card h3{font-size:19px;font-weight:700;margin-top:14px}
-.line{display:flex;justify-content:space-between;gap:10px;margin-top:4px;font-size:15px;color:var(--mute)}
-.line b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-dialog{width:min(560px,calc(100vw - 24px));max-height:min(860px,calc(100dvh - 24px));margin:auto;padding:0;border:0;border-radius:24px;background:var(--page);color:var(--ink);box-shadow:0 24px 70px #0b1a2255}
-dialog::backdrop{background:#0b1a2280}
+.pm{position:absolute;left:12px;top:12px;border-radius:14px;padding:4px 11px;font-weight:600;font-size:14px;line-height:1.4;color:var(--btnk);background:var(--btn)}
+.card h3{font-size:16px;font-weight:500;margin-top:12px}
+.line{display:flex;justify-content:space-between;gap:10px;margin-top:2px;font-size:15px;color:var(--mute)}
+.line b{font-weight:400;font-variant-numeric:tabular-nums}
+dialog{width:min(560px,calc(100vw - 24px));max-height:min(860px,calc(100dvh - 24px));margin:auto;padding:0;border:0;border-radius:16px;background:var(--page);color:var(--ink);box-shadow:0 24px 70px #0000002e}
+dialog::backdrop{background:#0000004d}
 .dh{display:grid;grid-template-columns:112px minmax(0,1fr) 44px;gap:18px;padding:22px 16px 20px 24px;align-items:start}
 .dh .cover,.dh .nopic{width:112px;height:150px}
-.dh h2{font-size:26px;font-weight:700;padding-top:6px}
+.dh h2{font-size:24px;letter-spacing:-.018em;font-weight:500;padding-top:6px}
 .dh p{margin:6px 0 0;font-size:15px;color:var(--mute)}
 .x{width:44px;height:44px;border:0;border-radius:50%;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--mute)}
 .x:hover{background:var(--tint)}
 .db{padding:0 24px 20px}
 .low{display:flex;gap:28px;padding:0 0 18px}
 .low div{font-size:14px;color:var(--mute);line-height:1.4}
-.low b{display:block;font:700 24px/1.2 Gabarito,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.low b{display:block;font:500 22px/1.25 Inter,system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 ul.shops,.shops ul{list-style:none;margin:0;padding:0}
 .shops>li{padding:13px 0;border-top:1px solid var(--line)}
 .rw{display:flex;justify-content:space-between;gap:14px;align-items:baseline}
-.shops a,.shops strong{font-weight:600;color:var(--ink);text-underline-offset:3px;padding:4px 0}
-.shops a{text-decoration-color:var(--mute)}.shops a:hover{color:var(--blue)}
+.shops a,.shops strong{font-weight:500;color:var(--ink);text-underline-offset:3px;padding:4px 0}
+.shops a{text-decoration-color:var(--mute)}.shops a:hover{color:var(--ink)}
 .shops ul{margin-top:2px}.shops ul a{font-weight:400;display:inline-block;padding:5px 0}
 .rw span{white-space:nowrap;font-variant-numeric:tabular-nums}
 .rw s{color:var(--mute);margin-right:4px}
 .shops small{display:block;font-size:14px;line-height:1.45;color:var(--mute)}
 .warn{color:light-dark(#8a4b00,#ffc97a)}
 .when{margin:0;padding:14px 0 0;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-details.miss{margin-top:52px;background:var(--page);border-radius:22px;padding:4px 20px}
-.miss summary{cursor:pointer;font:700 22px/1.3 Gabarito,sans-serif;padding:16px 0}
+details.miss{margin-top:64px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.miss summary{cursor:pointer;font:500 17px/1.3 Inter,system-ui,sans-serif;padding:16px 0}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:14px;padding:6px 0 22px}
-.slot{border:2px dashed var(--line);border-radius:3px 14px 14px 3px;min-height:142px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;color:var(--mute);font-size:14px;line-height:1.3}
-.slot b{color:var(--ink);font-size:16px;font-family:Gabarito,sans-serif;display:block;overflow-wrap:break-word}
+.slot{background:var(--tile);border-radius:10px;min-height:104px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;color:var(--mute);font-size:14px;line-height:1.3}
+.slot b{color:var(--ink);font-weight:500;font-size:15px;font-family:Inter,system-ui,sans-serif;display:block;overflow-wrap:break-word}
 .empty{padding:50px 10px;text-align:center;font-size:18px}
-footer{margin-top:44px;color:var(--mute);font-size:15px;max-width:72ch}
+footer{margin-top:36px;color:var(--mute);font-size:15px;max-width:72ch}
 footer p{margin:0 0 10px}
-@media(max-width:860px){.r2{grid-template-columns:repeat(2,minmax(0,1fr))}.r2 label:last-child{grid-column:1/-1}}
-@media(max-width:620px){.wrap{padding:0 14px 56px}header{padding:28px 0 18px;grid-template-columns:minmax(0,1fr);gap:14px}.mark{text-align:left}.mark b{display:inline;font-size:18px;margin-left:6px}.seg{flex:1 1 100%}.seg label{flex:1}.seg span{justify-content:center;padding:0 6px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}.card h3{font-size:17px}.line{flex-direction:column;gap:0}.dh{grid-template-columns:84px minmax(0,1fr) 44px;gap:14px;padding:18px 10px 16px 18px}.dh .cover,.dh .nopic{width:84px;height:116px}.dh h2{font-size:22px}.db{padding:0 18px 18px}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{padding:0 16px 56px}header{padding:44px 0 30px}h1{font-size:30px}.sub{font-size:21px}.seg{flex:1 1 100%}.seg label{flex:1}.bar label.f{flex:1 1 40%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}.line{flex-direction:column;gap:0}.dh{grid-template-columns:84px minmax(0,1fr) 44px;gap:14px;padding:18px 10px 16px 18px}.dh .cover,.dh .nopic{width:84px;height:116px}.dh h2{font-size:21px}.db{padding:0 18px 18px}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.card:hover .cover{transform:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
- <div><h1>The Field Notes album</h1>
- <p class="sub">Every edition you can buy new online right now, and which shops will mail it to you.</p></div>
- <p class="mark" id="mark"></p>
-</header>
-<section class="prog" aria-label="Collection progress"><p id="ptext">Opening the album…</p><div class="strip" id="strip" aria-hidden="true"></div></section>
+<header><h1>Field Notes compendium</h1>
+<p class="sub">Every edition you can buy new right now, and the shops that ship it.</p></header>
 <form class="bar" id="form" role="search">
- <div class="r1"><input type="search" id="q" placeholder="Search editions or shops" aria-label="Search editions or shops" autocomplete="off">
- <div class="seg" role="radiogroup" aria-label="Ship to"><label><input type="radio" name="dest" value="ca"><span>Canada</span></label><label><input type="radio" name="dest" value="us"><span>U.S.</span></label><label><input type="radio" name="dest" value="both" checked><span>Both</span></label></div></div>
- <div class="r2">
- <label>Year<select id="year"><option value="">Any year</option></select></label>
- <label>Shop<select id="store"><option value="">Any shop</option></select></label>
- <label>Paper<select id="rule"><option value="">Any paper</option></select></label>
- <label>Lowest price<select id="price"><option value="">Any price</option></select></label>
- <label>Sort by<select id="sort"><option value="new">Newest edition</option><option value="low">Lowest price</option><option value="few">Fewest shops</option></select></label></div>
+<input type="search" id="q" placeholder="Search editions or shops" aria-label="Search editions or shops" autocomplete="off">
+<div class="seg" role="radiogroup" aria-label="Ship to"><label><input type="radio" name="dest" value="ca"><span>Canada</span></label><label><input type="radio" name="dest" value="us"><span>U.S.</span></label><label><input type="radio" name="dest" value="both" checked><span>Both</span></label></div>
+<label class="f"><span>Year</span><select id="year"><option value="">Any year</option></select></label>
+<label class="f"><span>Shop</span><select id="store"><option value="">Any shop</option></select></label>
+<label class="f"><span>Paper</span><select id="rule"><option value="">Any paper</option></select></label>
+<label class="f"><span>Lowest price</span><select id="price"><option value="">Any price</option></select></label>
+<label class="f"><span>Sort by</span><select id="sort"><option value="new">Newest edition</option><option value="low">Lowest price</option><option value="few">Fewest shops</option></select></label>
 </form>
-<div class="res"><p id="count" role="status"></p><button class="txt" id="clear" type="button" hidden>Clear filters</button></div>
+<div class="res"><p id="count" role="status">Loading…</p><button class="txt" id="clear" type="button" hidden>Clear filters</button><p id="mark"></p></div>
 <main class="grid" id="grid"></main>
 <details class="miss" id="miss"><summary id="msum">Editions not found</summary><div class="slots" id="slots"></div></details>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
@@ -170,7 +158,7 @@ function render(){const v=Object.fromEntries(IDS.map(i=>[i,$('#'+i).value])),q=v
  const mis=D.editions.filter(e=>!e.listings.length),mm=q?mis.filter(e=>(e.name+' '+e.number+' '+e.season+' '+e.year).toLowerCase().includes(q)):[];
  shown=out;$('#grid').innerHTML=out.length?out.map(card).join(''):`<p class="empty" style="grid-column:1/-1">No editions match. Try a wider search or clear the filters.</p>`;
  const st=new Set(out.flatMap(e=>e.v.map(l=>l.store))).size;
- $('#count').textContent=`${out.length} edition${out.length==1?'':'s'} from ${st} shop${st==1?'':'s'}${mm.length?`, plus ${mm.length} matching below that no shop has`:''}`;
+ const any=IDS.some(i=>i!='sort'&&$('#'+i).value);$('#count').textContent=!any?`${found.length} of ${D.editions.length} editions found`:`${out.length} edition${out.length==1?'':'s'} from ${st} shop${st==1?'':'s'}${mm.length?`, plus ${mm.length} matching below that no shop has`:''}`;
  $('#clear').hidden=!IDS.some(i=>i!='sort'&&$('#'+i).value);
  $('#msum').textContent=`${mis.length} editions not currently found`;
  $('#slots').innerHTML=(q&&mm.length?mm:mis).map(e=>`<div class="slot"><b>${esc(e.name)}</b><span>${e.number?`No. ${e.number}<br>${e.season} ${e.year}`:'Special edition'}</span></div>`).join('');
@@ -179,12 +167,12 @@ function render(){const v=Object.fromEntries(IDS.map(i=>[i,$('#'+i).value])),q=v
 function priceOpts(){const c=sides()[0]=='ca'?'CA$':'US$',keep=$('#price').value;$('#price').innerHTML='<option value="">Any price</option>'+(c=='CA$'?[20,25,30,40]:[13,15,20,30]).map(n=>`<option value="${n}">${c}${n} or less</option>`).join('');$('#price').value=keep;if($('#price').selectedIndex<0)$('#price').value=''}
 function boot(){
  const f=D.editions.filter(e=>e.listings.length),opt=(id,a)=>$('#'+id).insertAdjacentHTML('beforeend',a.map(([v,t])=>`<option value="${esc(v)}">${esc(t)}</option>`).join(''));
- $('#ptext').textContent=`${f.length} of ${D.editions.length} editions found`;
- $('#strip').innerHTML=`<i style="width:${f.length/D.editions.length*100}%"></i>`;
- $('#mark').innerHTML=`Last checked<b>${day(D.lastChecked)}</b>`;
+ 
+ 
  opt('year',[...new Set(f.map(e=>e.year).filter(Boolean))].sort((a,b)=>b-a).map(y=>[y,y]));
  opt('store',[...new Set(f.flatMap(e=>e.listings.map(l=>l.store)))].map(s=>[s,D.stores[s].name]).sort((a,b)=>a[1].localeCompare(b[1])));
  opt('rule',[...new Set(f.flatMap(e=>e.rulings))].sort((a,b)=>(a=='Other')-(b=='Other')||a.localeCompare(b)).map(r=>[r,r]));
+ $('#mark').textContent='Last checked '+day(D.lastChecked);
  let s={};try{s=JSON.parse(localStorage.getItem(KEY))||{}}catch(_){}
  if(s.dest){const r=$(`input[name=dest][value="${s.dest=='ca'||s.dest=='us'?s.dest:'both'}"]`);r.checked=true}
  priceOpts();for(const i of IDS)if(s[i]){$('#'+i).value=s[i];if($('#'+i).selectedIndex===-1)$('#'+i).value=''}
@@ -196,7 +184,7 @@ $('#clear').addEventListener('click',()=>{for(const i of IDS)if(i!='sort')$('#'+
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)openEd(b.dataset.id)});
 $('#dlg').addEventListener('click',e=>{if(e.target.id=='dlg'||e.target.closest('.x'))$('#dlg').close()});
 $('#dlg').addEventListener('close',()=>{document.documentElement.style.overflow=''});
-fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;boot()}).catch(()=>{$('#ptext').textContent='The album data didn’t load. Reload the page to try again.'});
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;boot()}).catch(()=>{$('#count').textContent='The data didn’t load. Reload the page to try again.'});
 }
 </script>
 </body>
